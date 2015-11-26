@@ -1,7 +1,7 @@
 ##### Table of Contents
 1. [Home](Home)
 2. [Service](Service)
-2-1.[ServiceObject](ServiceObject)
+2-1. [ServiceObject](ServiceObject)
 ---
 
 ##### Getting Started
