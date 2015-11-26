@@ -40,5 +40,5 @@ public interface Outbound<I, O>
 	O execute(I _result) throws OutboundExecuteException;
 }
 ```
-설정 방법은 Inbound와 동일하며 Service 실행 후 처음으로 실행되는 Outbound의 **I**는 Service Method의 리턴 타입이 사용되어야 하며 다음 부터 연결되는 Outbound의 **I**는 그전 Outbound의 return 타입인 **O**입니다. 
+설정 방법은 Inbound와 동일하며 Service 실행 후 처음으로 실행되는 Outbound<I, O>의 **I**는 Service Method의 리턴 타입이 사용되어야 하며 다음 부터 연결되는 Outbound<I, O>의 **I**는 그전 Outbound<I, O>의 return 타입인 **O**입니다. 
 `<A, B> -> <B, C> -> <C, D>`
