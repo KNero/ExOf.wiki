@@ -11,14 +11,14 @@ service.xml에 Service를 등록할 때 재활용을 위해서 외부에서 변�
 ```xml
 <serviceDirectory class="balam.exof.test.SchedulerTest" path="/test/scheduler">
 	<serviceVariable serviceName="testScheduler">
-		**<variable name="a" value="a1"/>**
-		**<variable name="b" value="b2"/>**
-		**<variable name="c" value="c3"/>**
+		<variable name="a" value="a1"/>
+		<variable name="b" value="b2"/>
+		<variable name="c" value="c3"/>
 	</serviceVariable>
 </serviceDirectory>
 ```
 ```java
-public String execute(**String _a, String _b, String _c**) throws Exception
+public String execute(String _a, String _b, String _c) throws Exception
 {
 	Logger logger = LoggerFactory.getLogger(this.getClass());
 	logger.info("Scheduler execute : {} / {} / {}", _a, _b, _c);
