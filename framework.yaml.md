@@ -20,4 +20,4 @@ framework :
   - scheduler  : service.xml의 scheduler use속성을 수정하면 바로 해당 scheduler의 사용 여부를 적용할 지 여부
   - serviceVariable : service.xml의 serviceVariable에서 variable을 수정할 경우 서비스에 바로 적용할지 여부
 
-- scheduler : org.quartz로 시작되는 옵션은 Quartz의 환경설정으로 Quartz(https://quartz-scheduler.org) 홈페이지를 참고한다.
+- scheduler : org.quartz로 시작되는 옵션은 Quartz의 환경설정으로 [Quartz](https://quartz-scheduler.org) 홈페이지를 참고한다.
