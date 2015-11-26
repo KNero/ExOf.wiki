@@ -1,0 +1,17 @@
+```yaml
+framework :
+   container :
+      #- a.b.c.Test
+      
+   autoReload :
+      scheduler : yes
+      serviceVariable : yes
+   
+   scheduler :
+      org.quartz.scheduler.instanceName : SchedulerInit
+      org.quartz.threadPool.threadCount : 5
+      org.quartz.jobStore.class : org.quartz.simpl.RAMJobStore
+      org.quartz.threadPool.class : org.quartz.simpl.SimpleThreadPool
+      org.quartz.scheduler.instanceId : AUTO
+      org.quartz.jobStore.misfireThreshold : 60000
+```
