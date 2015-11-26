@@ -6,7 +6,9 @@ ServiceObject에 의해서 호출이 되고 각 서비스는 호출 전 호출 �
 설정할 수 있습니다.
 
 service.xml에 Service를 등록할 때 재활용을 위해서 외부에서 변수를 설정할 수 있도록 ServiceVariables를 지정할 수 있으며
-이 ServiceVariables는 ServiceObject에 저장됩니다. 그리고 저장된 ServiceVariables는 Service에 해당하는 Method를 호출할 때 Parameter로 사용할 수 있습니다.
+이 ServiceVariables는 ServiceObject에 저장됩니다. 그리고 저장된 ServiceVariables는 Service에 해당하는 Method를 호출할 때 Parameter로 사용할 수 있습니다. 
+
+Parameter 지정방법은 ServiceObject 페이지를 참고해 주세요.
 
 ```xml
 <serviceDirectory class="balam.exof.test.SchedulerTest" path="/test/scheduler">
