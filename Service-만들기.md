@@ -21,5 +21,15 @@ public class ServiceTest
 ```
 
 ### Inbound 만들기
+Inbound는 balam.exof.service.component.Inbound 인터페이스를 구현하여 만들 수 있습니다. 
+```java
+public interface Inbound
+{
+	void execute(ServiceObject _se) throws InboundExecuteException;
+}
+```
+만든 인터페이스는 Service에 해당하는 Method에 `@Inbound(className="balam.exof.test.TestInbound")`와 같이
+어노테이션을 사용하여 적용하며 ','를 통해서 다수의 Inbound를 연결할 수 있습니다. Parameter로 들어오는 ServiceObject에는
+소켓을 통해 받은 데이터와 외부 설정의 ServiceVariable이 담겨있고 이를 활용하여 호출할 Method의 Parameter를 만들 수 있습니다.
 
 ### Outbound 만들기
