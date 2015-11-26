@@ -6,7 +6,7 @@
 ---
 
 ##### Getting Started
-- [Basics of Menus](Basics-of-Menus)
+- [Service 만들기](Service 만들기)
 - [Basics of Menu Items](Basics-of-Menu-Items)
 
 ---
