@@ -33,3 +33,12 @@ public interface Inbound
 소켓을 통해 받은 데이터와 외부 설정의 ServiceVariable이 담겨있고 이를 활용하여 호출할 Method의 Parameter를 만들 수 있습니다.
 
 ### Outbound 만들기
+Outbound는 balam.exof.service.component.Outbound 인터페이스를 구현하여 만들 수 있습니다. 
+```java
+public interface Outbound<I, O>
+{
+	O execute(I _result) throws OutboundExecuteException;
+}
+```
+설정 방법은 Inbound와 동일하며 Service 실행 후 처음으로 실행되는 Outbound의 **I**는 Service Method의 리턴 타입이 사용되어야 하며 다음 부터 연결되는 Outbound의 **I**는 그전 Outbound의 return 타입인 **O**입니다. 
+`<A, B> -> <B, C> -> <C, D>`
