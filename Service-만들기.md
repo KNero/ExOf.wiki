@@ -1,1 +1,19 @@
-ㅁ
+Service는 ServiceProvider에 등록이 되며 각 Service는 ServiceDirectory에 속하게 됩니다.
+Service로 사용할 Method를 포함하고 있는 클래스는 ServiceDirectory로 지정되어야 하며 @ServiceDirectory(balam.exof.service.annotation.ServiceDirectory)를 사용하여 지정할 수 있습니다. 이렇게 지정된 클래스 안에서 
+Service로 사용 할 Method는 @Service(balam.exof.service.annotation.service)를 사용하여 Service로 사용할 수 있습니다.
+@Service의 name속성을 사용하여 노출시킬 서비스의 이름을 지정할 수 있으며 사용하지 않을 경우 Method이름이 사용됩니다.
+
+```java
+@ServiceDirectory
+public class ServiceTest
+{
+	@Service(name="testScheduler")
+	public String execute(String _a, String _b, String _c) throws Exception
+	{
+		Logger logger = LoggerFactory.getLogger(this.getClass());
+		logger.info("Scheduler execute : {} / {} / {}", _a, _b, _c);
+		
+		return "Success";
+	}
+}
+```
