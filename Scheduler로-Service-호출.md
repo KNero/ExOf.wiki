@@ -15,7 +15,7 @@ service.xml에 Service를 등록한 뒤 해당 Service에 scheduler를 걸어 �
 </services>
 ```
 
-id : 각 스케쥴러의 id로 중복이 되면 안됩니다. 사용하지 않을 경우 각 스케쥴러는 자동으로 id가 부여됩니다.
-servicePath : 실행 시킬 Service Path(ServiceDirectory + "/" + ServiceName)
-cron : 스케쥴러의 실행 시간(Quartz 참고)
-duplicateExecution : 이전 스케쥴러가 종료되지 않았다면 다음 스케쥴러를 중복해서 실행 시킬지 여부
+- id : 각 스케쥴러의 id로 중복이 되면 안됩니다. 사용하지 않을 경우 각 스케쥴러는 자동으로 id가 부여됩니다.
+- servicePath : 실행 시킬 Service Path(ServiceDirectory + "/" + ServiceName)
+- cron : 스케쥴러의 실행 시간(Quartz 참고)
+- duplicateExecution : 이전 스케쥴러가 종료되지 않았다면 다음 스케쥴러를 중복해서 실행 시킬지 여부
