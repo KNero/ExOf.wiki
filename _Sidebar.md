@@ -7,7 +7,7 @@
 
 ##### Getting Started
 - [Service 만들기](Service 만들기)
-- [Basics of Menu Items](Basics-of-Menu-Items)
+- [Scheduler 를 통한 Service 호출](Scheduler 를 통한 Service 호출)
 
 ---
 
