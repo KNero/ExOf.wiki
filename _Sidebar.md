@@ -7,7 +7,7 @@
 
 ##### Getting Started
 - [Service 만들기](Service 만들기)
-- [Scheduler 를 통한 Service 호출](Scheduler 를 통한 Service 호출)
+- [Scheduler로 Service 호출](Scheduler로 Service 호출)
 
 ---
 
