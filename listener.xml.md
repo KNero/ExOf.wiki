@@ -1,4 +1,3 @@
-'''html
 <?xml version="1.0" encoding="UTF-8"?>
 <listener>
 	<port number="2000" type="byte" legthOffset="0" lengthSize="4" maxLength="1000">
@@ -7,4 +6,3 @@
 		<messageTransform></messageTransform>
 	</port>
 </listener>
-'''
