@@ -14,7 +14,7 @@ public interface Container
 구현할 수 있다.
 
 구현된 Container는 framework.yaml에 등록 할 수 있으며 다수의 Container를 사용 가능하다.
-```java
+```yaml
 framework :
    container :
       - com.test.TestContainer1
