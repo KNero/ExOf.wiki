@@ -1,5 +1,5 @@
 ServiceObject는 Service를 호출하기 위한 중요한 수단으로 원하는 Service를 찾고 Service에 해당하는 Method의 Parameter를 지정할 수 있습니다.
-Listener로 들어온 데이터는 messageTransform을 통해 ServiceObject로 Wrapping되어야 하며 ServiceObject를 생성할 때는 Service Path를 입력해야 한다.
+Listener로 들어온 데이터는 messageTransform을 통해 ServiceObject로 Wrapping되어야 하며 ServiceObject를 생성할 때는 Service Path를 입력해야 합니다.
 
 `ServiceObject serviceObject = new ServiceObject(String _path);`
 
