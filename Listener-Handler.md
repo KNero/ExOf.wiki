@@ -44,4 +44,28 @@ maxLength : 데이터의 최고 길이
 위 설정은 처음 4바이트를 읽어서 그 만큼의 데이터를 읽는다.
 ```
 ####NullDelimiterStringCodec
+```java 
+team.balam.exof.module.listener.handler.codec.NullDelimiterStringCodec
+```
+UTF-8 인코딩된 데이터를 NUL(0x00)바이트 까지 읽는다.
+```xml
+<port number="2000">
+	<channelHandler class="team.balam.exof.module.listener.handler.codec.NullDelimiterStringCodec"/>
+</port>
+```
 ####HttpServerCodec
+```java 
+team.balam.exof.module.listener.handler.codec.HttpServerCodec
+```
+Http사용을 위한 Handler.
+```xml
+<port number="2000" ssl="yes" certificatePath="/home/usr/test/test.crt" 
+                               privateKeyPath="/home/usr/test/test.key" maxLength="8000">
+	<channelHandler class="team.balam.exof.module.listener.handler.codec.HttpServerCodec"/>
+</port>
+
+ssl : https 사용을 위한 ssl 사용 유무.(yes/no)
+certificatePath : ssl 사용을 위한 인증서 위치.
+privateKeyPath : ssl 사용을 위한 private key 파일 위치.
+maxLength : max content length.
+```
