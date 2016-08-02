@@ -9,7 +9,13 @@ public abstract void init(PortInfo _info);
 public abstract void destroy();
 public abstract ChannelHandler[] make(SocketChannel _socketChannel);
 ```
-
+**init** 로 전달되는 PortInfo는 listener.xml에 추가된 <port>의 attribute를 전달해 준다.
+```xml
+<port number="2000" timeout="1000">
+```
+```java
+int timeout = portInfo.getAttributeToInt("timeout ", 10);
+```
 **make**에 의해서 return되는 ChannelHandler[]는 Netty SocketChannel의 pipe line의 마지막에 차례로 추가된다.
 ```java 
 _socketChannel.pipeline().addLast(self.channelHandlerArray.make(_socketChannel))
@@ -37,3 +43,5 @@ lengthSize : 길이 정보의 byte 개수
 maxLength : 데이터의 최고 길이
 위 설정은 처음 4바이트를 읽어서 그 만큼의 데이터를 읽는다.
 ```
+####NullDelimiterStringCodec
+####HttpServerCodec
