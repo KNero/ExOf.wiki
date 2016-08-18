@@ -1,14 +1,37 @@
 Transform은 ChannelHandler에 의해서 받은 데이터를 ServiceObject로 변환하는 역할을 한다.  
 ServiceObject는 서비스를 호출하기 위한 객체로 모든 Socket으로 수신한 모든 데이터는 ServiceObject로 Wrapping 되어야 한다.  
   
-Transform은 ```java team.balam.exof.module.listener.handler.transform.ServiceObjectTransform<T>```를 구현하여 사용한다.  
+Transform은 ``` team.balam.exof.module.listener.handler.transform.ServiceObjectTransform<T>```를 구현하여 사용한다.  
 여기서 T는 ChannleHandler에 의해서 최종 적으로 전달되는 객체의 타입이다.  
 
 이렇게 구현된 Transform은 listener.xml의 port에 설정해 준다.
 ```xml
-<port number="2000" maxLength="8192">
+<port number="2000" ssl="no" maxLength="8192">
 	<messageTransform class="team.balam.exof.module.listener.handler.transform.HttpTransform"/>
 </port>
 ```
 ##현재 구현돼 있는 Transform
 ###HttpTransform
+```java
+team.balam.exof.module.listener.handler.transform.HttpTransform
+```
+``` io.netty.handler.codec.http.FullHttpRequest ```의 ``` uri() ```Mehtod를 통해서 얻은 Path를 통해
+ServiceObject를 생성하며 FullHttpRequest 가 ServiceObject의 request로 전달된다.
+```xml
+<port number="2000" maxLength="8192">
+	<channelHandler class="team.balam.exof.module.listener.handler.codec.HttpServerCodec"/>
+	<messageTransform class="team.balam.exof.module.listener.handler.transform.HttpTransform"/>
+</port>
+```
+###JsonTransform
+```java
+team.balam.exof.module.listener.handler.transform.JsonTransform
+```
+ChannelHandler에서 String의 객체를 넘겨줘야 하며 넘어온 json format의 String객체를 ```Map<String, Object>```로 변환한다.
+변환된 객체에서 ``` setServicePathKey(String servicePathKey) ```에 의해 설정된 키값으로 servicePath를 찾으며
+이 servicePath로 ServiceObject를 생성한다. ```Map<String, Object>```로 변환 된 객체는 request로 전달된다.
+```xml
+<port number="2000" maxLength="8192">
+	<messageTransform class="team.balam.exof.module.listener.handler.transform.JsonTransform"/>
+</port>
+```
