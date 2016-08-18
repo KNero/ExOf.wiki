@@ -10,6 +10,9 @@ Transform은 ``` team.balam.exof.module.listener.handler.transform.ServiceObject
 	<messageTransform class="team.balam.exof.module.listener.handler.transform.HttpTransform"/>
 </port>
 ```
+
+```ServiceObject transform(T _msg) throws Exception```구현 시 ```team.balam.exof.module.listener.handler.transform.BadFormatException```를 던질 경우 에러와 함께 클라이언트 세션을 닫을 수 있다.
+
 ##현재 구현돼 있는 Transform
 ###HttpTransform
 ```java
