@@ -27,7 +27,7 @@ ChannelHandler의 구현은 [Netty](http://netty.io)를 참고하면 된다.
 	<channelHandler class="team.balam.exof.module.listener.handler.codec.HttpServerCodec"/>
 </port>
 ```
-###현재 구현돼 있는 Handler
+###현재 구현돼 있는 ChannelHandler
 ####LengthFieldByteCodec
 ```java 
 team.balam.exof.module.listener.handler.codec.LengthFieldByteCodec
