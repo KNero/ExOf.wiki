@@ -1,0 +1,1 @@
+SessionHandler는 Session에 대한 event를 처리하는 handler로 세 가지 event를 전달 받는다.
