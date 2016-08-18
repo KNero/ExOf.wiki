@@ -1,4 +1,4 @@
-Handler는 Netty에서 ```java io.netty.channel.ChannelHandler ```를 전달하는 역할을 하며 
+ChannelHandler는 Netty에서 ```java io.netty.channel.ChannelHandler ```를 전달하는 역할을 하며 
 ```java 
 team.balam.exof.module.listener.handler.ChannelHandlerArray 
 ```
