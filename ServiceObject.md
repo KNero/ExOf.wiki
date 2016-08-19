@@ -11,3 +11,5 @@ Service에 해당하는 Method를 호출할 때는 ServiceObject의 `final publi
 2. 요청데이터와 서비스 등록 시 사용한 ServiceVariables가 있다면 Request + ServiceVariables
 3. 요청 데이터만 있다면 요청 데이터만 사용
 4. ServiceVariables만 있다면 ServiceVariables만 사용
+
+###ServiceVariables
