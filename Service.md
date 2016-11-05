@@ -11,6 +11,8 @@ service.xml에 Service를 등록할 때 재활용을 위해서 외부 변수를 
 ServiceVariables외에 사용자가 원하는 Parameter를 지정할 수 있는데 Parameter 지정방법은 ServiceObject 페이지를 참고하면 된다.
 
 ```java
+package balam.exof.test;
+
 @ServiceDirectory
 public class SchedulerTest
 {
@@ -34,3 +36,4 @@ public class SchedulerTest
 	</serviceVariable>
 </serviceDirectory>
 ```
+등록된 서비스 경로는 `/test/scheduler/testScheduler` 이다.
