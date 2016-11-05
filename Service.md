@@ -14,7 +14,7 @@ ServiceVariables외에 사용자가 원하는 Parameter를 지정할 수 있는�
 @ServiceDirectory
 public class SchedulerTest
 {
-	@Service
+	@Service(name="testScheduler")
 	public String execute(String _a, String _b, String _c) throws Exception
 	{
 		Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -24,7 +24,7 @@ public class SchedulerTest
 	}
 }
 ```
-
+@Service의 name은 지정하지 않을 경우 Method의 기본 이름이 사용된다.
 ```xml
 <serviceDirectory class="balam.exof.test.SchedulerTest" path="/test/scheduler">
 	<serviceVariable serviceName="testScheduler">
