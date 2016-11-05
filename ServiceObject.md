@@ -15,4 +15,12 @@ Service에 해당하는 Method를 호출할 때는 ServiceObject의 `final publi
 ###ServiceVariables
 Service.xml파일에 설정돼 있는 값들을 말한다.
 ```xml
+<serviceDirectory class="team.balam.exof.test.SchedulerTest" path="/test/scheduler">
+	<serviceVariable serviceName="testScheduler">
+		<variable name="a" value="a1"/>
+		<variable name="b" value="b2"/>
+		<variable name="c" value="c3"/>
+	</serviceVariable>
+</serviceDirectory>
 ```
+serviceDirector
