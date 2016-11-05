@@ -12,6 +12,7 @@
 ---
 
 #### Service
+- [Service](Service)
 - [ServiceObject](ServiceObject)
 
 ---
