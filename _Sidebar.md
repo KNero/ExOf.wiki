@@ -17,11 +17,6 @@
 
 ---
 
-#### Scheduler
-- [Service 등록]()
-
----
-
 ##### Getting Started
 - [framework.yaml](framework.yaml)
 - [사용자 Container 추가](사용자 Container 추가)
