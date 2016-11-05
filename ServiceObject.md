@@ -13,3 +13,6 @@ Service에 해당하는 Method를 호출할 때는 ServiceObject의 `final publi
 4. ServiceVariables만 있다면 ServiceVariables만 사용
 
 ###ServiceVariables
+Service.xml파일에 설정돼 있는 값들을 말한다.
+```xml
+```
