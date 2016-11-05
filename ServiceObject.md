@@ -23,4 +23,5 @@ Service.xml파일에 설정돼 있는 값들을 말한다.
 	</serviceVariable>
 </serviceDirectory>
 ```
-serviceDirector
+해당 variable들은 service가 호출 될 경우 service의 parameter로 사용될 수 있으며 이 겨우에는 순서대로
+parameter에 세팅된다.
