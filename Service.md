@@ -14,6 +14,7 @@ ServiceVariables외에 사용자가 원하는 Parameter를 지정할 수 있는�
 @ServiceDirectory
 public class SchedulerTest
 {
+	@Service
 	public String execute(String _a, String _b, String _c) throws Exception
 	{
 		Logger logger = LoggerFactory.getLogger(this.getClass());
