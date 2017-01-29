@@ -8,7 +8,8 @@ ServiceObject serviceObject = new ServiceObject(String _path);
 Service에 해당하는 Method를 호출할 때는 ServiceObject의 `final public Object[] getServiceParameter()`의 리턴값을 사용하여 Method의 Parameter로 사용하게 되는데 이 값은 사용자에 의해 Inbound 혹은 MessageTransform에서 ServiceObject의 public `void setServiceParameter(Object[] _parameter)`를 통해서 지정할 수 있다.
 ###Parameter 사용의 우선순위
 1. 사용자가 지정한 ServiceParameter가 있다면 ServiceParameter사용
-2. 요청데이터와 서비스 등록 시 사용한 ServiceVariables가 있다면 Request + ServiceVariables
+2. 요청데이터와 서비스 등록 시 사용한 ServiceVariables가 있다면 Request + ServiceVariables(Request가 맨 앞에 온며 ServiceVariables는 모두 String으로 배치된다.)
+   ex)testMehtod(Object _request, String _var1, String _var2...)
 3. 요청 데이터만 있다면 요청 데이터만 사용
 4. ServiceVariables만 있다면 ServiceVariables만 사용
 
