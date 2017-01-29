@@ -27,6 +27,11 @@ ChannelHandler의 구현은 [Netty](http://netty.io)를 참고하면 된다.
 	<channelHandler class="team.balam.exof.module.listener.handler.codec.HttpServerCodec"/>
 </port>
 ```
+각 포트 별로 요청을 처리하는 Thread의 개수를 아래와 같이 설정할 수 있다.
+```xml
+<port number="2000" workerSize="200"> ...
+```
+workerSize는 Netty의 childGroup의 Thread 설정을 할 수 있게 해준다.
 ###현재 구현돼 있는 ChannelHandler
 ####LengthFieldByteCodec
 ```java 
