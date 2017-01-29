@@ -1,1 +1,1 @@
-aaa
+Inbound, Outbound는 각 Service의 호출 전/후 처리를 위해 제공되는 기능이다.  interface인  
