@@ -15,7 +15,7 @@
 - [ServiceDirectory](ServiceDirectory)
 - [Service](Service)
 - [ServiceObject](ServiceObject)
-- [Service Inbound/Outbound](Service Inbound/Outbound)
+- [Service Inbound/Outbound](Service Inbound Outbound)
 
 ---
 
