@@ -21,7 +21,7 @@ public class ServiceTest
 ```
 
 ### Inbound 만들기
-Inbound는 balam.exof.service.component.Inbound 인터페이스를 구현하여 만들 수 있습니다. 
+Inbound는 team.balam.exof.service.component.Inbound 인터페이스를 구현하여 만들 수 있습니다. 
 ```java
 public interface Inbound
 {
@@ -33,7 +33,7 @@ public interface Inbound
 소켓을 통해 받은 데이터와 외부 설정의 ServiceVariable이 담겨있고 이를 활용하여 호출할 Method의 Parameter를 만들 수 있습니다.
 
 ### Outbound 만들기
-Outbound는 balam.exof.service.component.Outbound 인터페이스를 구현하여 만들 수 있습니다. 
+Outbound는 team.balam.exof.service.component.Outbound 인터페이스를 구현하여 만들 수 있습니다. 
 ```java
 public interface Outbound<I, O>
 {
