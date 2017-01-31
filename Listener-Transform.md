@@ -43,3 +43,4 @@ ChannelHandler에서 String의 객체를 넘겨줘야 하며 넘어온 json form
 	<messageTransform class="team.balam.exof.module.listener.handler.transform.JsonTransform"/>
 </port>
 ```
+또한 다른 Transform에서 JsonTransform을 객체로 생성하여 변환용도로 사용할 수 있으며 이 경우 ```public ServiceObject transform(Map<String, Object> _reqMap)```를 사용하여 Map을 변환할 수 있다. 이때도 동일하게 servicePathKey로 servicePath를 찾아 ServiceObject를 생성하게 된다.
