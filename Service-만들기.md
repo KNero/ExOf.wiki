@@ -1,15 +1,40 @@
-Service는 ServiceProvider에 등록이 되며 각 Service는 ServiceDirectory에 속하게 된다.
-   Service로 사용할 Method를 포함하고 있는 클래스는 ServiceDirectory로 지정되어야 하며 **@ServiceDirectory(balam.exof.service.annotation.ServiceDirectory)**를 사용하여 지정할 수 있다. 이렇게 지정된 클래스 안에서 
-Service로 사용 할 Method는 **@Service(balam.exof.service.annotation.service)**를 사용하여 Service로 사용할 수 있다.
-@Service의 name속성을 사용하여 노출시킬 서비스의 이름을 지정할 수 있으며 사용하지 않을 경우 Method이름이 사용된다.
+### Inbound 만들기
+Inbound는 team.balam.exof.service.component.Inbound 인터페이스를 구현하여 만들 수 있다. 
+```java
+public class TestInboun implements Inbound
+{
+	void execute(ServiceObject _se) throws InboundExecuteException
+	{
+		...
+	}
+}
+```
+Inbound는 서비스가 호출되기 전 호출된다.
 
+### Outbound 만들기
+Outbound는 team.balam.exof.service.component.Outbound 인터페이스를 구현하여 만들 수 있다. 
+```java
+public class TestOutbound implements Outbound<String, String>
+{
+	String execute(String _result) throws OutboundExecuteException
+	{
+		return _result + " Test";
+	}
+}
+```
+설정 방법은 Inbound와 동일하며 Service 실행 후 처음으로 실행된다.
+
+### Service 만들기
+Service로 사용할 Method를 포함하고 있는 클래스는 **@ServiceDirectory(balam.exof.service.annotation.ServiceDirectory)**를 사용하여 지정한다. 이렇게 지정된 클래스 안에서 
+Service로 사용 할 Method는 **@Service(balam.exof.service.annotation.service)**를 사용하여 Service로 지정한다.
+@Service의 name속성을 사용하여 노출시킬 서비스의 이름을 지정할 수 있으며 사용하지 않을 경우 Method이름이 사용된다.
 ```java
 @ServiceDirectory
 public class ServiceTest
 {
 	@Service(name="testScheduler")
-	@Inbound(className="balam.exof.test.TestInbound1,balam.exof.test.TestInboun2")
-	@Outbound(className="balam.exof.test.TestOutbound1,balam.exof.test.TestOutbound2")
+	@Inbound(className="balam.exof.test.TestInboun")
+	@Outbound(className="balam.exof.test.TestOutbound")
 	public String execute(String _a, String _b, String _c) throws Exception
 	{
 		Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -20,25 +45,17 @@ public class ServiceTest
 }
 ```
 
-### Inbound 만들기
-Inbound는 team.balam.exof.service.component.Inbound 인터페이스를 구현하여 만들 수 있다. 
-```java
-public interface Inbound
-{
-	void execute(ServiceObject _se) throws InboundExecuteException;
-}
+### service.xml에 Service 등록
+```xml
+<serviceDirectory class="balam.exof.test.ServiceTest" path="/test/service">
+    <serviceVariable serviceName="testScheduler">
+        <variable name="a" value="a1"/>
+        <variable name="b" value="b2"/>
+        <variable name="c" value="c3"/>
+    </serviceVariable>
+</serviceDirectory>
 ```
-만든 인터페이스는 Service에 해당하는 Method에 `@Inbound(className="balam.exof.test.TestInbound")`와 같이
-어노테이션을 사용하여 적용하며 ','를 통해서 다수의 Inbound를 연결할 수 있습니다. Parameter로 들어오는 ServiceObject에는
-소켓을 통해 받은 데이터와 외부 설정의 ServiceVariable이 담겨있고 이를 활용하여 호출할 Method의 Parameter를 만들 수 있다.
 
-### Outbound 만들기
-Outbound는 team.balam.exof.service.component.Outbound 인터페이스를 구현하여 만들 수 있다. 
-```java
-public interface Outbound<I, O>
-{
-	O execute(I _result) throws OutboundExecuteException;
-}
-```
-설정 방법은 Inbound와 동일하며 Service 실행 후 처음으로 실행되는 `Outbound<I, O>`의 **I**는 Service Method의 리턴 타입이 사용되어야 하며 다음 부터 연결되는 `Outbound<I, O>`의 **I**는 그전 `Outbound<I, O>`의 return 타입인 **O**이다. 
-`<A, B> -> <B, C> -> <C, D>`
+### Service 호출
+등록된 서비스는 ```/test/service/testScheduler``` 로 호출 할 수있고 execute가 호출 될때 ```a1, b2, c3```가 파라미터로 전달된다.
+
