@@ -2,12 +2,12 @@ ChannelHandler는 Netty에서 ```java io.netty.channel.ChannelHandler ```를 전
 ```java 
 team.balam.exof.module.listener.handler.ChannelHandlerArray 
 ```
-를 확장하여 구현할 수 있습니다.
+를 구현하여 사용할 수 있으며 아래 3개의 메소드를 구현해 줘야 한다.
 
 ```java 
-public abstract void init(PortInfo _info);
-public abstract void destroy();
-public abstract ChannelHandler[] make(SocketChannel _socketChannel);
+public void init(PortInfo _info);
+public void destroy();
+public ChannelHandler[] make(SocketChannel _socketChannel);
 ```
 **init** 로 전달되는 PortInfo는 listener.xml에 추가된 <port>의 attribute를 전달해 준다.
 ```xml
