@@ -11,4 +11,4 @@ SessionHandler는 Session에 대한 event를 처리하는 handler로 세 가지 
     <sessionHandler class="team.balam.test.TestSessionHandler"/>
 </port>
 ```
-```default void init(PortInfo _portInfo) throws Exception```을 Override해서 사용할 경우 <Port> 의 Attribute를 전달 받아서 초기화를 할 수 있다.
+```default void init(PortInfo _portInfo) throws Exception```을 Override해서 사용할 경우 [<Port>의 Attribute를 전달 받아서 사용할 수 있다.](https://github.com/KNero/ExOf/wiki/Listener-ChannelHandler#init-로-전달되는-portinfo는-listenerxml에-추가된-의-attribute를-전달해-준다)
