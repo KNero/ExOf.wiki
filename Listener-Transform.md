@@ -17,7 +17,8 @@ Transform은 ``` team.balam.exof.module.listener.handler.transform.ServiceObject
 ```
 
 ```ServiceObject transform(T _msg) throws Exception```구현 시 ```team.balam.exof.module.listener.handler.transform.BadFormatException```를 던질 경우 에러와 함께 클라이언트 세션을 닫을 수 있다.
-```default void init(PortInfo _portInfo) throws Exception```을 Override해서 사용할 경우 [Port의 Attribute를 전달 받아서 사용할 수 있다.](https://github.com/KNero/ExOf/wiki/Listener-ChannelHandler#init-로-전달되는-portinfo는-listenerxml에-추가된-의-attribute를-전달해-준다)
+
+   ```default void init(PortInfo _portInfo) throws Exception```을 Override해서 사용할 경우 [Port의 Attribute를 전달 받아서 사용할 수 있다.](https://github.com/KNero/ExOf/wiki/Listener-ChannelHandler#init-로-전달되는-portinfo는-listenerxml에-추가된-의-attribute를-전달해-준다)
 
 ##현재 구현돼 있는 Transform
 ###HttpTransform
