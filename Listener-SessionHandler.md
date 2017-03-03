@@ -11,3 +11,4 @@ SessionHandler는 Session에 대한 event를 처리하는 handler로 세 가지 
     <sessionHandler class="team.balam.test.TestSessionHandler"/>
 </port>
 ```
+```default void init(PortInfo _portInfo) throws Exception```을 Override해서 사용할 경우 <Port> 의 Attribute를 전달 받아서 초기화를 할 수 있다.
