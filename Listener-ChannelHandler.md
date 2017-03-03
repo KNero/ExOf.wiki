@@ -9,7 +9,7 @@ public void init(PortInfo _info);
 public void destroy();
 public ChannelHandler[] make(SocketChannel _socketChannel);
 ```
-# **init** 로 전달되는 PortInfo는 listener.xml에 추가된 <port>의 attribute를 전달해 준다.
+#### **init** 로 전달되는 PortInfo는 listener.xml에 추가된 <port>의 attribute를 전달해 준다.
 ```xml
 <port number="2000" timeout="1000">
 ```
