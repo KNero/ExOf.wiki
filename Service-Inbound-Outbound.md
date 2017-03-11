@@ -16,8 +16,8 @@ public interface Outbound<I, O>
 public class ServiceTest
 {
 	@Service(name="testScheduler")
-	@Inbound(className="balam.exof.test.TestInbound1,balam.exof.test.TestInboun2")
-	@Outbound(className="balam.exof.test.TestOutbound1,balam.exof.test.TestOutbound2")
+	@Inbound(classObject=TestInboun2.class)
+	@Outbound(classObject=TestOutbound2.class)
 	public String execute(String _a, String _b, String _c) throws Exception
 	{
 		Logger logger = LoggerFactory.getLogger(this.getClass());
