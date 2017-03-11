@@ -1,3 +1,4 @@
+Inbound, Outbound는 옵션이므로 제외해도 된다.
 ### Inbound 만들기
 Inbound는 team.balam.exof.service.component.Inbound 인터페이스를 구현하여 만들 수 있다. 
 ```java
@@ -33,8 +34,8 @@ Service로 사용 할 Method는 **@Service(balam.exof.service.annotation.service
 public class ServiceTest
 {
 	@Service(name="testScheduler")
-	@Inbound(className="balam.exof.test.TestInboun")
-	@Outbound(className="balam.exof.test.TestOutbound")
+	@Inbound(classObject=TestInbound.class)
+	@Outbound(classObject=TestOutbound.class)
 	public String execute(String _a, String _b, String _c) throws Exception
 	{
 		Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -58,4 +59,9 @@ public class ServiceTest
 
 ### Service 호출
 등록된 서비스는 ```/test/service/testScheduler``` 로 호출 할 수있고 execute가 호출 될때 ```a1, b2, c3```가 파라미터로 전달된다.
+```java
+ServiceObject serviceObject = new ServiceObject("/test/service/testScheduler");
+Service service = ServiceProvider.lookup(serviceObject.getServicePath());
 
+service.call(serviceObject);
+```
