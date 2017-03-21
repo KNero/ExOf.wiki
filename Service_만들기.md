@@ -27,8 +27,10 @@ public class ServiceTest
     </serviceVariable>
 </serviceDirectory>
 ```
+serviceVariable의 경우 넘기고 싶은 외부에서 전달할 값이 필요하지 않을 경우 제외시켜도 된다.
 
-   Inbound, Outbound는 옵션이므로 제외해도 된다.
+
+   **Inbound, Outbound는 옵션이므로 제외해도 된다.**
 ### Inbound 만들기
 Inbound는 team.balam.exof.service.component.Inbound 인터페이스를 구현하여 만들 수 있다. 
 ```java
