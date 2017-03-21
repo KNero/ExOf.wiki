@@ -3,10 +3,10 @@ Service로 사용할 Method를 포함하고 있는 클래스는 **@ServiceDirect
 Service로 사용 할 Method는 **@Service(balam.exof.service.annotation.service)**를 사용하여 Service로 지정한다.
 @Service의 name속성을 사용하여 노출시킬 서비스의 이름을 지정할 수 있으며 사용하지 않을 경우 Method이름이 사용된다.
 ```java
-**@ServiceDirectory**
+@ServiceDirectory
 public class ServiceTest
 {
-	**@Service(name="testScheduler")**
+	@Service(name="testScheduler")
 	public String execute(String _a, String _b, String _c) throws Exception
 	{
 		Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -57,8 +57,8 @@ Outbound는 서비스 실행 후 실행되며 자세한 호출 방법은 Inbound
 
 ### Inbound/Outbound 설정
 ```java
-	**@Inbound(classObject=TestInbound.class)**
-	**@Outbound(classObject=TestOutbound.class)**
+	@Inbound(classObject=TestInbound.class)
+	@Outbound(classObject=TestOutbound.class)
 	@Service(name="testScheduler")
 	public String execute(String _a, String _b, String _c) throws Exception
 	...
