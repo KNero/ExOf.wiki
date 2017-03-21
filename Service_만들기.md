@@ -55,7 +55,7 @@ public class TestOutbound implements Outbound<String, String>
 	}
 }
 ```
-Outbound는 서비스 실행 후 실행되며 자세한 호출 방법은 Inbound를 참조한다.
+Outbound는 서비스 실행 후 실행되며 자세한 설명은 [Service 의 Inbound/Outbound](https://github.com/KNero/ExOf/wiki/Service_Inbound_Outbound#%EC%A3%BC%EC%9D%98)
 
 ### Inbound/Outbound 설정
 ```java
