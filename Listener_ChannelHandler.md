@@ -32,8 +32,8 @@ ChannelHandler의 구현은 [Netty](http://netty.io)를 참고하면 된다.
 <port number="2000" workerSize="200"> ...
 ```
 workerSize는 Netty의 childGroup의 Thread 설정을 할 수 있게 해준다.
-###현재 구현돼 있는 ChannelHandler
-####LengthFieldByteCodec
+### 현재 구현돼 있는 ChannelHandler
+#### LengthFieldByteCodec
 ```java 
 team.balam.exof.module.listener.handler.codec.LengthFieldByteCodec
 ```
@@ -48,7 +48,7 @@ lengthSize : 길이 정보의 byte 개수
 maxLength : 데이터의 최고 길이
 위 설정은 처음 4바이트를 읽어서 그 만큼의 데이터를 읽는다.
 ```
-####NullDelimiterStringCodec
+#### NullDelimiterStringCodec
 ```java 
 team.balam.exof.module.listener.handler.codec.NullDelimiterStringCodec
 ```
@@ -58,7 +58,7 @@ UTF-8 인코딩된 데이터를 NUL(0x00)바이트 까지 읽는다.
 	<channelHandler class="team.balam.exof.module.listener.handler.codec.NullDelimiterStringCodec"/>
 </port>
 ```
-####HttpServerCodec
+#### HttpServerCodec
 ```java 
 team.balam.exof.module.listener.handler.codec.HttpServerCodec
 ```
