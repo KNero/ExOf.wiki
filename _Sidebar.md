@@ -8,7 +8,6 @@
 - [ChannelHandler](Listener_ChannelHandler)
 - [SessionHandler](Listener_SessionHandler)
 - [MessageTransform](Listener_Transform)
-- [추가기능](Listener_추가기능)
 
 ---
 
@@ -27,3 +26,4 @@
 - [Service 만들기](Service_만들기)
 - [Scheduler로 Service 호출](Scheduler로_Service_호출)
 - [특정 스레드 감지 및 재생성](특정_스레드_감지_및_재생성)
+- [추가기능](추가기능)
