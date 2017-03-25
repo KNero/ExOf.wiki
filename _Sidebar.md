@@ -21,6 +21,7 @@
 ---
 
 ##### Getting Started
+- [Install](Install)
 - [framework.yaml](framework.yaml)
 - [사용자 Container 추가](사용자_Container_추가)
 - [Service 만들기](Service_만들기)
