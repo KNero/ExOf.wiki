@@ -19,4 +19,4 @@ linux 실행 : server start
 linux 정지 : server stop
 
 **사용자 라이브러리 추가는 lib/external 에 추가해주면 된다.**
-****사용자 정의 class파일이나 자원은 classes폴더 밑에 저장해 준다.
+**사용자 정의 class파일이나 자원은 classes폴더 밑에 저장해 준다.**
