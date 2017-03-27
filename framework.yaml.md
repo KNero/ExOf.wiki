@@ -19,6 +19,8 @@ framework :
       org.quartz.threadPool.class : org.quartz.simpl.SimpleThreadPool
       org.quartz.scheduler.instanceId : AUTO
       org.quartz.jobStore.misfireThreshold : 60000
+
+   external :
 ```
 
 - autoReload : 파일이 수정될 경우 바로 적용할 지의 여부를 결정한다.
@@ -26,3 +28,23 @@ framework :
   - serviceVariable : service.xml의 serviceVariable에서 variable을 수정할 경우 서비스에 바로 적용할지 여부
 
 - scheduler : org.quartz로 시작되는 옵션은 Quartz의 환경설정으로 [Quartz](https://quartz-scheduler.org) 홈페이지를 참고.
+- external : 사용자가 추가로 사용하고 싶은 설정을 정의해서 사용할 수 있다.
+
+### external
+예제 1)
+```yaml
+   external :
+      test : abcde
+```
+```java
+Map<String, Object> extMap = SystemSetting.getInstance().getExternal();
+Assert.assertEquals("abcde", extMap.get("test"));
+```
+예제 2)
+```yaml
+   external : abcde
+```
+```java
+String test = SystemSetting.getInstance().getExternal();
+Assert.assertEquals("abcde", test);
+```
