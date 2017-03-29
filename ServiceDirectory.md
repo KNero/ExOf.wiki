@@ -1,4 +1,4 @@
-ServiceDirectory는 서비스에 해당하는 method를 갖고 있는 class로 하나의 path에 매핑된다. @ServiceDirectory로 지정된 class를service.xml에 등록하면 @Service로 지정된 메소드가 서비스로 등록된다.
+ServiceDirectory는 서비스에 해당하는 method를 갖고 있는 class로 하나의 path에 매핑된다. @ServiceDirectory로 지정된 class를service.xml에 등록하면 @Service로 지정된 메소드가 자동으로 서비스에 등록된다.
 ```xml
 <serviceDirectory class="team.balam.exof.test.TestService" path="/test">
 	<serviceVariable serviceName="execute">
@@ -32,4 +32,4 @@ class TestService
 	private String a; // a1로 초기화 된다.
 }
 ```
-primitive type에 해당하는 int, long, float, double, byte, short는 해당 type으로 변환되어 저장되며 기외는 String type의 값이 초기화 된다.
+primitive type에 해당하는 int, long, float, double, byte, short는 해당 type으로 변환되어 저장되며 그 외는 String type의 값이 초기화 된다.
