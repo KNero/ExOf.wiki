@@ -13,7 +13,7 @@ Service에 해당하는 Method를 호출할 때는 ServiceObject의 `final publi
 3. 요청 데이터만 있다면 요청 데이터만 사용
 4. ServiceVariables만 있다면 ServiceVariables만 사용
 
-###ServiceVariables
+### ServiceVariables
 Service.xml파일에 설정돼 있는 값들을 말한다.
 ```xml
 <serviceDirectory class="team.balam.exof.test.SchedulerTest" path="/test/scheduler">
