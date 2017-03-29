@@ -6,8 +6,8 @@ Service는 외부(소켓, 스케쥴러 및 Class)에서 호출할 수 있는 하
 ServiceObject에 의해서 호출이 되고 각 서비스는 호출 전 호출 후 실행되는 필터(Inbound, Outbound)를
 설정할 수 있다.
 
-   service.xml에 Service를 등록할 때 재활용을 위해서 외부 변수를 설정할 수 있도록 ServiceVariable를 지정할 수 있으며
-이 ServiceVariables는 ServiceObject에 담겨서 Service로 전달된다. ([ServiceDirectory](https://github.com/KNero/ExOf/wiki/ServiceDirectory/_edit#variable)를 참조하면 ServiceVariable을 자동 초기화 방법을 알 수 있다.) 그리고 저장된 serviceVariable는 Service에 해당하는 Method를 호출할 때 Parameter로 사용될 수 있다.
+   service.xml에 Service를 등록할 때 재활용을 위해서 외부 변수를 설정할 수 있도록 [ServiceVariable](https://github.com/KNero/ExOf/wiki/ServiceObject#servicevariable)를 지정할 수 있으며
+이 [ServiceVariable](https://github.com/KNero/ExOf/wiki/ServiceObject#servicevariable)는 ServiceObject에 담겨서 Service로 전달된다. ([ServiceDirectory](https://github.com/KNero/ExOf/wiki/ServiceDirectory/_edit#variable)를 참조하면 ServiceVariable을 자동 초기화 방법을 알 수 있다.) 그리고 저장된 serviceVariable는 Service에 해당하는 Method를 호출할 때 Parameter로 사용될 수 있다.
 
    ServiceVariables외에 사용자가 원하는 Parameter를 지정할 수 있는데 Parameter 지정방법은 [ServiceObject](https://github.com/KNero/ExOf/wiki/ServiceObject)페이지를 참고하면 된다.
 
