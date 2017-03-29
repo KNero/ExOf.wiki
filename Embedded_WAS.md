@@ -1,1 +1,51 @@
-ee
+ExOf는 jetty를 내장하고 있으며 사용하기 위해서는 아래와 같이 설정을 추가해 준다.
+**listener.xml**
+```xml
+<port jetty="yes" http="8080" maxIdleTime="30000" requestHeaderSize="8192"
+	descriptor="./webapp/WEB-INF/web.xml" resourceBase="./webapp" contextPath="/"/>
+```
+- descriptor : web.xml위치
+- resourceBase : web application 폴더 위치
+- contextPath : 접속 url ("/"일 경우 http://localhost:8080, "/test"일 경우 http://localhost:8080/test)
+현재 샘플로 설치 폴더 안에 webapp가 포함돼 있으며 webapp밑으로 개발을 한다면 기본 설정만으로 웹앱을 개발할 수 있다.
+
+### HTTPS
+**listener.xml**
+```xml
+<port jetty="yes" http="8080" https="8090" maxIdleTime="30000" requestHeaderSize="8192"
+	sslContextClass="a.b.c.D" 
+	descriptor="./webapp/WEB-INF/web.xml" resourceBase="./webapp" contextPath="/"/>
+```
+https는 sslContextClass를 설정해 줘야 한다. sslContextClass는 ```team.balam.exof.module.was.SslContextFactoryBuilder```를 구현해서 사용하면 된다.
+```java
+public interface SslContextFactoryBuilder
+{
+	SslContextFactory build(PortInfo _portInfo) throws Exception;
+}
+```
+build를 통해서 jetty의 SslContextFactory를 리턴해야 하며 전달받은 PortInfo를 통해서 listener.xml의 port 설정을 사용할 수 있다.
+
+   **현재 ```team.balam.exof.module.was.SimpleSslContextFactory``` 가 구현돼 있으며 jks(Java Keystore) 파일을 사용하여 https 를 사용할 수 있게 해준다. 아래와 같이 구현돼 있다.**
+```java
+public class SimpleSslContextFactory implements SslContextFactoryBuilder
+{
+	@Override
+	public SslContextFactory build(PortInfo _portInfo) throws Exception
+	{
+		SslContextFactory factory = new SslContextFactory();
+		factory.setKeyStorePath(_portInfo.getAttribute("keystorePath"));
+		factory.setKeyStorePassword(_portInfo.getAttribute("keystorePassword"));
+		
+		return factory;
+	}
+}
+```
+아래와 같이 listener.xml 에 설정을 추가하여 사용할 수 있다.
+```xml
+<port jetty="yes" http="8080" https="8090" maxIdleTime="30000" requestHeaderSize="8192"
+	keystorePath="./env/keystore.jks"
+	keystorePassword="test123"
+	sslContextClass="team.balam.exof.module.was.SimpleSslContextFactory" 
+	descriptor="./webapp/WEB-INF/web.xml" resourceBase="./webapp" contextPath="/"/>
+```
+* http와 https는 하나만 사용 가능하다.
