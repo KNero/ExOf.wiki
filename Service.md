@@ -38,3 +38,14 @@ public class SchedulerTest
 </serviceDirectory>
 ```
 등록된 서비스 경로는 `/test/scheduler/testScheduler` 이다.
+
+### Service 호출
+Service는 사용자도 호출할 수 있으며 service path를 통해서 호출할 수 있다.
+```java
+String servicePath = "/test/scheduler/testScheduler";
+ServiceObject serviceObject = new ServiceObject(servicePath);
+serviceObject.setRequext(request);
+
+Service service = ServiceProvider.lookup(servicePath);
+service.call(serviceObject);
+```
