@@ -39,6 +39,26 @@ public class SchedulerTest
 ```
 등록된 서비스 경로는 `/test/scheduler/testScheduler` 이다.
 
+   만약 같은 name의 variable이 여러 개 있을 경우 해당 variable은 List로 변환되어서 사용된다.
+```xml
+<serviceDirectory class="balam.exof.test.SchedulerTest" path="/test/scheduler">
+	<serviceVariable serviceName="arrayParam">
+		<variable name="a" value="a1"/>
+		<variable name="b" value="b2"/>
+		<variable name="c" value="c1"/>
+		<variable name="c" value="c2"/>
+		<variable name="c" value="c3"/>
+		<variable name="c" value="c4"/>
+	</serviceVariable>
+</serviceDirectory>
+```
+```java
+@Service
+public void arrayParam(String _a, String _b, List<String> _c) {
+	this.logger.info("Service Variable : " + _a + " / " + _b + " / " + _c);
+}
+```
+
 ### Service 호출
 Service는 사용자도 호출할 수 있으며 service path를 통해서 호출할 수 있다.
 ```java
