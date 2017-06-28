@@ -1,4 +1,4 @@
-ChannelHandler는 Netty에서 ```java io.netty.channel.ChannelHandler ```를 전달하는 역할을 하며 
+ChannelHandler는 Netty에서 ```java io.netty.channel.ChannelHandler ```를 외부에서 전달하는 역할을 하며 
 ```java 
 team.balam.exof.module.listener.handler.ChannelHandlerArray 
 ```
@@ -9,16 +9,16 @@ public void init(PortInfo _info);
 public void destroy();
 public ChannelHandler[] make(SocketChannel _socketChannel);
 ```
-#### **init** 로 전달되는 PortInfo는 listener.xml에 추가된 <port>의 attribute를 전달해 준다.
+#### **init(PortInfo _info)** 로 전달되는 PortInfo는 listener.xml에 추가된 port의 attribute를 전달해 준다.
 ```xml
 <port number="2000" timeout="1000">
 ```
 ```java
-int timeout = portInfo.getAttributeToInt("timeout ", 10);
+int timeout = _info.getAttributeToInt("timeout ", 10);
 ```
 **make**에 의해서 return되는 ChannelHandler[]는 Netty SocketChannel의 pipe line의 마지막에 차례로 추가된다.
 ```java 
-_socketChannel.pipeline().addLast(self.channelHandlerArray.make(_socketChannel))
+_socketChannel.pipeline().addLast(self.channelHandlerArray.make(channelHandler.make()))
 ```
 ChannelHandler의 구현은 [Netty](http://netty.io)를 참고하면 된다.
 구현된 Handler는 아래와 같이 listener.xml에 추가하여 사용할 수 있다.
