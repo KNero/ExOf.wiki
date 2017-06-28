@@ -5,8 +5,8 @@
 ---
 
 #### Listener
-- [ChannelHandler](Listener_ChannelHandler)
 - [SessionHandler](Listener_SessionHandler)
+- [ChannelHandler](Listener_ChannelHandler)
 - [MessageTransform](Listener_Transform)
 
 ---
