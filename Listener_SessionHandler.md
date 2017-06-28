@@ -3,8 +3,8 @@ SessionHandler는 Session에 대한 event를 처리하는 handler로 세 가지 
 - close
 - exception
 
-```java team.balam.exof.module.listener.handler.SessionHandler ``` interface를 구현하여 사용하면 된다.
-구현된 SessionHandler는 아래와 같이 listener.xml의 port에 설정해 준다.
+```java team.balam.exof.module.listener.handler.SessionHandler ``` interface를 구현하여 사용한다.
+그리고 구현된 SessionHandler는 아래와 같이 listener.xml의 port에 설정해 준다.
 
 ```xml
 <port number="2000" legthOffset="0" lengthSize="4" maxLength="1000">
