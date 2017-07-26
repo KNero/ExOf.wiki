@@ -3,7 +3,7 @@ SessionHandler는 Session에 대한 event를 처리하는 handler로 세 가지 
 - close
 - exception
 
-```java team.balam.exof.module.listener.handler.SessionHandler ``` interface를 구현하여 사용한다.
+```java team.balam.exof.module.listener.handler.SessionEventHandler``` interface를 구현하여 사용한다.
 그리고 구현된 SessionHandler는 아래와 같이 listener.xml의 port에 설정해 준다.
 
 ```xml
@@ -11,4 +11,4 @@ SessionHandler는 Session에 대한 event를 처리하는 handler로 세 가지 
     <sessionHandler class="team.balam.test.TestSessionHandler"/>
 </port>
 ```
-만약 SessionHandler를 port의 속성(예 maxLength="1000")을 사용하여 초기화가 필요할 경우에는 ```default void init(PortInfo _portInfo) throws Exception```을 Override하면 [Port의 Attribute를 사용할 수 있다.](https://github.com/KNero/ExOf/wiki/Listener-ChannelHandler#init-로-전달되는-portinfo는-listenerxml에-추가된-의-attribute를-전달해-준다)
+만약 SessionHandler를 port의 속성(예 maxLength="1000")을 사용하여 초기화가 필요할 경우에는 ```default void init(PortInfo _portInfo)```을 Override하면 [Port의 Attribute를 사용하여 SessionHandler 의 ](https://github.com/KNero/ExOf/wiki/Listener-ChannelHandler#init-로-전달되는-portinfo는-listenerxml에-추가된-의-attribute를-전달해-준다)
