@@ -28,4 +28,4 @@
 - [Scheduler로 Service 호출](Scheduler로_Service_호출)
 - [특정 스레드 감지 및 재생성](특정_스레드_감지_및_재생성)
 - [Embedded WAS](Embedded_WAS)
-- [추가기능](추가기능)
+- [Console monitoring](Console_monitoring)
