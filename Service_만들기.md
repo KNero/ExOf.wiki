@@ -4,11 +4,9 @@ Service로 사용 할 Method는 **@Service(balam.exof.service.annotation.service
    @Service의 name속성을 사용하여 노출시킬 서비스의 이름을 지정할 수 있으며 사용하지 않을 경우 Method이름이 사용된다.
 ```java
 @ServiceDirectory
-public class ServiceTest
-{
+public class ServiceTest {
 	@Service(name="testScheduler")
-	public String execute(String _a, String _b, String _c) throws Exception
-	{
+	public String execute(String _a, String _b, String _c) throws Exception {
 		Logger logger = LoggerFactory.getLogger(this.getClass());
 		logger.info("Scheduler execute : {} / {} / {}", _a, _b, _c);
 		
@@ -34,10 +32,8 @@ serviceVariable의 경우 넘기고 싶은 외부에서 전달할 값이 필요�
 ### Inbound 만들기
 Inbound는 team.balam.exof.service.component.Inbound 인터페이스를 구현하여 만들 수 있다. 
 ```java
-public class TestInboun implements Inbound
-{
-	void execute(ServiceObject _se) throws InboundExecuteException
-	{
+public class TestInboun implements Inbound {
+	void execute(ServiceObject _se) throws InboundExecuteException {
 		...
 	}
 }
@@ -47,10 +43,8 @@ Inbound는 서비스가 호출되기 전 호출된다.
 ### Outbound 만들기
 Outbound는 team.balam.exof.service.component.Outbound 인터페이스를 구현하여 만들 수 있다. 
 ```java
-public class TestOutbound implements Outbound<String, String>
-{
-	String execute(String _result) throws OutboundExecuteException
-	{
+public class TestOutbound implements Outbound<String, String> {
+	String execute(String _result) throws OutboundExecuteException {
 		return _result + " Test";
 	}
 }
