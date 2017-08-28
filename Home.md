@@ -1,3 +1,6 @@
-**ExOf(Expansion-Oriented framework)** 는 Java8 기반의 Server Framework입니다.
-
-   Micro Service에 적합하며 비즈니스 로직 구현에 집중할 수 있습니다. 구현된 서비스는 Scheduler, Socket을 통해서 쉽게 호출하여 서비스를 빠르게 사용할 수 있습니다.
+**ExOf(Expansion-Oriented framework)**
+* Java8 기반 Server Framework
+* Micro Service 에 적합
+* 간단한 설정으로 비즈니스 로직 호출
+* 빠른 기동
+* Console 을 통한 간단한 제어 및 framework 정보 확인
