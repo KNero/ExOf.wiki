@@ -1,4 +1,4 @@
-[설치본을 다운 받는다.](https://github.com/KNero/ExOf/tree/master/build)(최신 버전을 다운받길 권장한다.)
+[설치본을 다운 받는다.](https://github.com/KNero/ExOf/releases)(최신 버전을 다운받길 권장한다.)
 
    다운받은 zip파일을 압축을 풀면 설치는 완료된다.
 
@@ -14,10 +14,11 @@ webapp
 - server (linux에서 백그라운드 실행)
 - serverrun (linux에서 콘솔 모드로 실행)
 - serverrun.cmd (windows 에서 cmd로 실행)
+- log.sh (tail로 로그를 확인)
 ```
 linux 실행 : server start
 linux 정지 : server stop
 
-**사용자 라이브러리 추가는 lib/external 에 추가해주면 된다.**
+**사용자 라이브러리 추가는 lib/external 에 추가할 수 있다.**
 
    **사용자 정의 class파일이나 자원은 classes폴더 밑에 저장해 준다.**
