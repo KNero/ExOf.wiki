@@ -7,7 +7,7 @@ ServiceObject serviceObject = new ServiceObject(String _path);
   
 Service에 해당하는 Method를 호출할 때는 ServiceObject의 `final public Object[] getServiceParameter()`의 리턴값을 사용하여 Method의 Parameter로 사용하게 되는데 이 값은 사용자에 의해 Inbound 혹은 MessageTransform에서 ServiceObject의 public `void setServiceParameter(Object[] _parameter)`를 통해서 지정할 수 있다.
 ### Parameter 사용의 우선순위
-1. 사용자가 지정한 ServiceParameter가 있다면 ServiceParameter사용
+1. 사용자가 지정한 ServiceParameter가 있다면 ServiceParameter사용(ServiceParameter는 Inbound 에서 설정 가능하다)
 2. 요청데이터와 서비스 등록 시 사용한 [Servicevariable](https://github.com/KNero/ExOf/wiki/ServiceObject/_edit#servicevariables)가 있다면 Request + ServiceVariables(Request가 맨 앞에 온며 ServiceVariable는 모두 String으로 배치된다.)
    
    ex)testMehtod(Object _request, String _var1, String _var2...)
