@@ -16,7 +16,7 @@ public class ServiceTest
 	}
 }
 ```
-
+Service로 등록된 메소드의 parameter는 [Parameter 우선순위](https://github.com/KNero/ExOf/wiki/ServiceObject#parameter-%EC%82%AC%EC%9A%A9%EC%9D%98-%EC%9A%B0%EC%84%A0%EC%88%9C%EC%9C%84)를 참고
 ### service.xml에 Service 등록
 ```xml
 <serviceDirectory class="balam.exof.test.ServiceTest" path="/test/service">
