@@ -22,3 +22,6 @@ linux 정지 : server stop
 **사용자 라이브러리 추가는 lib/external 에 추가할 수 있다**
 
    **사용자 정의 class파일이나 자원은 classes폴더 밑에 저장해 준다**
+
+   설치 후 테스트로 동작하는 Service 로 인해서 스케쥴러가 동작하는 것을 확인할 수 있으며 
+이는 service.xml 에 설정을 모두 주석처리하면 동작을 멈출 수 있다
