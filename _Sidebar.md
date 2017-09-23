@@ -26,8 +26,8 @@
 ---
 
 #### Service
+- [Service](Service)
 - [ServiceDirectory](ServiceDirectory)
 - [ServiceObject](ServiceObject)
-- [Service](Service)
 - [Inbound/Outbound](Service_Inbound_Outbound)
 - [MapToVoConverter](Service_MapToVoConverter)
