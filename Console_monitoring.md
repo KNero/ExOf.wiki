@@ -3,7 +3,7 @@ console을 사용할 포트를 아래와 같이 설정해야 한다.
 ```xml
 <port number="3001" console="yes"/>
 ```
-설치 파일을 다운받고 압축을 푼 뒤 console이라는 파일을 실행하면(windows는 console.cmd) 쉽게 사용할 수 있다.([설치파일 : exof-x.y.z-install.zip](https://github.com/KNero/ExOf/tree/master/build))
+설치 파일을 다운받고 압축을 푼 뒤 console이라는 파일을 실행하면(windows는 console.cmd) 쉽게 사용할 수 있다.([배포본](https://github.com/KNero/ExOf/releases))
 ![](https://github.com/KNero/ExOf/blob/master/images/console/console_main.png)
 ### Framework 정보 가져오기
 
