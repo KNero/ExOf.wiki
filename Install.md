@@ -8,7 +8,7 @@ classes
 env
 lib
 logs
-webapp
+webapp (jetty 사용을 위한 템플릿 폴더)
 - console (linux에서 console monitoring 실행)
 - console.cmd (windows 에서 cmd로 console monitoring 실행)
 - server (linux에서 백그라운드 실행)
