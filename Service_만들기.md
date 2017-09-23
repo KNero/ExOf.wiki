@@ -53,11 +53,11 @@ Outbound는 서비스 실행 후 실행되며 자세한 설명은 [Service 의 I
 
 ### Inbound/Outbound 설정
 ```java
-	@Inbound(classObject=TestInbound.class)
-	@Outbound(classObject=TestOutbound.class)
-	@Service(name="testScheduler")
-	public String execute(String _a, String _b, String _c) throws Exception
-	...
+@Inbound(classObject=TestInbound.class)
+@Outbound(classObject=TestOutbound.class)
+@Service(name="testScheduler")
+public String execute(String _a, String _b, String _c) throws Exception
+...
 ```
 
 ### Service 호출
