@@ -7,9 +7,9 @@
 ##### Getting Started
 - [Install](Install)
 - [Service 만들기](Service_만들기)
+- [Scheduler로 Service 호출](Scheduler로_Service_호출)
 - [framework.yaml](framework.yaml)
 - [사용자 Container 추가](사용자_Container_추가)
-- [Scheduler로 Service 호출](Scheduler로_Service_호출)
 - [특정 스레드 감지 및 재생성](특정_스레드_감지_및_재생성)
 - [Embedded WAS](Embedded_WAS)
 - [Console monitoring](Console_monitoring)
