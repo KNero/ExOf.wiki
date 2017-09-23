@@ -25,7 +25,7 @@ Service로 등록된 메소드의 parameter 설정 방법은 [Parameter 우선�
     </serviceVariable>
 </serviceDirectory>
 ```
-serviceVariable의 경우 넘기고 싶은 외부에서 전달할 값이 필요하지 않을 경우 제외시켜도 된다.
+**serviceVariable 를 통해서 instance 로 설정값을 넘길 수 있으며 필요하지 않을 경우 제외시켜도 된다.**
 
 
    **Inbound, Outbound는 옵션이므로 제외해도 된다.**
