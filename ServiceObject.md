@@ -14,16 +14,3 @@ Service에 해당하는 Method를 호출할 때는 ServiceObject의 `final publi
    ex) ```testMehtod(Object _request, String _var1, String _var2...)```
 3. 요청 데이터만 있다면 요청 데이터만 사용 (ServiceObject.setRequest로 설정된 값)
 4. [servicevariable](https://github.com/KNero/ExOf/wiki/ServiceObject/_edit#servicevariables)만 있다면 serviceVariable만 사용 (스케쥴러로 호출될 경우가 여기에 해당)
-
-### ServiceVariable
-service.xml파일에 설정돼 있는 값들을 말한다.
-```xml
-<serviceDirectory class="team.balam.exof.test.SchedulerTest" path="/test/scheduler">
-	<serviceVariable serviceName="testScheduler">
-		<variable name="a" value="a1"/>
-		<variable name="b" value="b2"/>
-		<variable name="c" value="c3"/>
-	</serviceVariable>
-</serviceDirectory>
-```
-해당 variable들은 service가 호출 될 경우 service의 parameter로 사용될 수 있으며 이 경우에는 순서대로 parameter에 세팅된다.
