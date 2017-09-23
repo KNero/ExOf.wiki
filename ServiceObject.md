@@ -15,4 +15,4 @@ Service에 해당하는 Method를 호출할 때는 ServiceObject의 `final publi
 3. 요청 데이터만 있다면 요청 데이터만 사용 (ServiceObject.setRequest로 설정된 값)
 4. [servicevariable](https://github.com/KNero/ExOf/wiki/ServiceObject/_edit#servicevariables)만 있다면 serviceVariable만 사용 (스케쥴러로 호출될 경우가 여기에 해당)
 
-   listener 의 messageTransform 에서 설정한 request 는 ```Object getRequest()``` 를 통해 가져올 수 있다.
+listener 의 messageTransform 에서 설정한 request 는 ```Object getRequest()``` 를 통해 가져올 수 있다.
