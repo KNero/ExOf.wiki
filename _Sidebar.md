@@ -12,7 +12,6 @@
 - [framework.yaml](framework.yaml)
 - [사용자 Container 추가](사용자_Container_추가)
 - [특정 스레드 감지 및 재생성](특정_스레드_감지_및_재생성)
-- [Embedded WAS](Embedded_WAS)
 - [Console monitoring](Console_monitoring)
 
 ---
@@ -22,6 +21,7 @@
 - [SessionHandler](Listener_SessionHandler)
 - [ChannelHandler](Listener_ChannelHandler)
 - [MessageTransform](Listener_Transform)
+- [Embedded WAS](Embedded_WAS)
 
 ---
 
