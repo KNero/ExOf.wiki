@@ -13,7 +13,7 @@ Service에 해당하는 Method를 호출할 때는 ServiceObject의 `final publi
    
    ex)testMehtod(Object _request, String _var1, String _var2...)
 3. 요청 데이터만 있다면 요청 데이터만 사용 (ServiceObject.setRequest로 설정된 값)
-4. [Servicevariable](https://github.com/KNero/ExOf/wiki/ServiceObject/_edit#servicevariables)가 있다면 Request + ServiceVariables(Request가 맨 앞에 온며 ServiceVariable는 모두 String으로 배치된다.)만 있다면 ServiceVariable만 사용
+4. [servicevariable](https://github.com/KNero/ExOf/wiki/ServiceObject/_edit#servicevariables)만 있다면 serviceVariable만 사용 (스케쥴러로 호출될 경우가 여기에 해당)
 
 ### ServiceVariable
 service.xml파일에 설정돼 있는 값들을 말한다.
