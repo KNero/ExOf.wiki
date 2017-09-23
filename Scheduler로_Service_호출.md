@@ -3,13 +3,7 @@ service.xml에 serviceDirectory 설정을 추가한 뒤 scheduler 설정을 추�
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <services>
-	<serviceDirectory class="balam.exof.test.SchedulerTest" path="/test/scheduler">
-		<serviceVariable serviceName="testScheduler">
-			<variable name="a" value="a1"/>
-			<variable name="b" value="b2"/>
-			<variable name="c" value="c3"/>
-		</serviceVariable>
-	</serviceDirectory>
+	<serviceDirectory class="balam.exof.test.SchedulerTest" path="/test/scheduler"/>
 		
 	<scheduler id="" servicePath="/test/scheduler/testScheduler" cron="0/5 * * * * ?" duplicateExecution="no" use="yes" initExecution="no"/>
 </services>
