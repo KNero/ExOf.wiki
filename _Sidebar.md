@@ -8,6 +8,7 @@
 - [Install](Install)
 - [Service 만들기](Service_만들기)
 - [Scheduler로 Service 호출](Scheduler로_Service_호출)
+- [Service 자동 등록](Service_자동_등록)
 - [framework.yaml](framework.yaml)
 - [사용자 Container 추가](사용자_Container_추가)
 - [특정 스레드 감지 및 재생성](특정_스레드_감지_및_재생성)
