@@ -48,4 +48,3 @@ public class SimpleSslContextFactory implements SslContextFactoryBuilder
 	sslContextClass="team.balam.exof.module.was.SimpleSslContextFactory" 
 	descriptor="./webapp/WEB-INF/web.xml" resourceBase="./webapp" contextPath="/"/>
 ```
-* http와 https는 하나만 사용 가능하다.
