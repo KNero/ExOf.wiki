@@ -14,7 +14,7 @@ public class ServiceTest {
 	}
 }
 ```
-Service로 등록된 메소드의 parameter 설정 방법은 [Parameter 우선순위](https://github.com/KNero/ExOf/wiki/ServiceObject#parameter-%EC%82%AC%EC%9A%A9%EC%9D%98-%EC%9A%B0%EC%84%A0%EC%88%9C%EC%9C%84)를 참고
+Service로 등록된 메소드의 parameter 설정 방법은 [Parameter 우선순위](https://github.com/KNero/ExOf/wiki/ServiceObject#parameter-%EC%82%AC%EC%9A%A9%EC%9D%98-%EC%9A%B0%EC%84%A0%EC%88%9C%EC%9C%84)를 참고하여 설정
 ### service.xml에 Service 등록
 ```xml
 <serviceDirectory class="balam.exof.test.ServiceTest" path="/test/service">
@@ -38,7 +38,7 @@ public class TestInboun implements Inbound {
 	}
 }
 ```
-Inbound는 서비스가 호출되기 전 호출된다.
+Inbound는 서비스가 호출되기 전 호출된다. 전달되는 serviceObject 는 request, serviceVariable 가 저장되어 있으며 Inbound에서 setServiceParameter 를 통해서 service method 로 전달할 parameter 를 설정할 수 있다.
 
 ### Outbound 만들기
 Outbound는 team.balam.exof.service.component.Outbound 인터페이스를 구현하여 만들 수 있다. 
