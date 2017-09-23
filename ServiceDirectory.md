@@ -14,10 +14,14 @@ ServiceDirectory에는 Framework의 시작과 끝에 호출할 method를 지정�
 class TestService
 {
 	@Startup
-	public void start(Map<String, Service> _serviceMap) ...
+	public void start(Map<String, Service> _serviceMap) {
+		...
+	}
 
 	@Shutdown
-	public void stop() ...
+	public void stop() {
+		...
+	}
 }
 ```
 @Startup 으로 선언된 메소드의 parameter는 ServiceDirectory에 등록된 Service가 전달되며 이름으로 꺼낼 수 있도록 Map<이름, Service>로 전달된다. 여기서 Service의 ```getServiceVariable(String _name)``` method를 통해 service.xml에 설정한 serviceVariable를 가져올 수 있다.
