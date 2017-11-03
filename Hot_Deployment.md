@@ -36,6 +36,8 @@ Runtime 에서 배포가 가능하며 배포된 후 부터는 Service가 새로�
 하나의 jar 파일의 롤백만을 지원한다.
 ```
 DeployRequester requester = new DeployRequester("localhost", 3002);
-		requester.setId("test");
-		requester.setPassword("P@ssword");
-		requester.rollbackExternalLib("ext1.jar");
+requester.setId("test");
+requester.setPassword("P@ssword");
+requester.rollbackExternalLib("ext1.jar");
+```
+롤백은 jar의 교체만을 수행하기 때문에 원하는 jar를 모두 롤백하고 배포를 수행해야 롤백된 라이브러리를 Service 에 적용할 수 있다.
