@@ -31,4 +31,4 @@
 - [ServiceObject](ServiceObject)
 - [Inbound/Outbound](Service_Inbound_Outbound)
 - [MapToVoConverter](Service_MapToVoConverter)
-- [HotDeploy](HotDeploy)
+- [Hot Deployment](Hot_Deployment)
