@@ -10,7 +10,6 @@ Service path : /exof/deploy/library (jar 파일 전송)
 Service path : /exof/deploy/service (Service 배포)
 Service path : /exof/deploy/rollback (배포 rollback)
 ```
-* /exof/ 로 시작되는 서비스는 프레임워크가 사용하는 영역으로 사용을 피하는 것이 좋다.
 
 ## 라이브러리 전송
 jar 파일 하나만을 전송하게 되며 exof jar 파일에 포함돼 있는 DeployRequester 를 사용해서 쉽게 전송할 수 있다.
