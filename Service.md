@@ -56,7 +56,7 @@ public void arrayParam(String _a, String _b, List<String> _c) {
 	this.logger.info("Service Variable : " + _a + " / " + _b + " / " + _c);
 }
 ```
-
+[서비스는 xml 을 사용하지 않고 자동등록할 수도 있다.](https://github.com/KNero/ExOf/wiki/Service_%EC%9E%90%EB%8F%99_%EB%93%B1%EB%A1%9D)
 ### Service 호출
 Service는 사용자도 호출할 수 있으며 service path를 통해서 호출할 수 있다.
 ```java
