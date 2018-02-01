@@ -34,9 +34,9 @@ ServiceObject를 생성하며 FullHttpRequest 가 ServiceObject의 request로 �
 	<messageTransform class="team.balam.exof.module.listener.handler.transform.HttpTransform"/>
 </port>
 ```
-### JsonTransform
+### SimpleJsonTransform
 ```java
-team.balam.exof.module.listener.handler.transform.JsonTransform
+team.balam.exof.module.listener.handler.transform.SimpleJsonTransform
 ```
 ChannelHandler에서 String의 객체를 넘겨줘야 하며 넘어온 json format의 String객체를 ```Map<String, Object>```로 변환한다.
 변환된 객체에서 ``` setServicePathKey(String servicePathKey) ```에 의해 설정된 키값으로 servicePath를 찾으며
@@ -46,4 +46,47 @@ ChannelHandler에서 String의 객체를 넘겨줘야 하며 넘어온 json form
 	<messageTransform class="team.balam.exof.module.listener.handler.transform.JsonTransform"/>
 </port>
 ```
-또한 다른 Transform에서 JsonTransform을 객체로 생성하여 변환용도로 사용할 수 있으며 이 경우 ```public ServiceObject transform(Map<String, Object> _reqMap)```를 사용하여 Map을 변환할 수 있다. 이때도 동일하게 servicePathKey로 servicePath를 찾아 ServiceObject를 생성하게 된다.
+또한 다른 Transform에서 SimpleJsonTransform을 객체로 생성하여 변환용도로 사용할 수 있으며 이 경우 ```convert(String _msg)```를 사용하여 Map을 변환할 수 있다. 이때도 동일하게 servicePathKey로 servicePath를 찾아 ServiceObject를 생성하게 된다.
+**```setServicePathKey(String servicePathKey)```를 사용하여 json 에서 service path 의 key 를 변경할 수 있다.**
+### 다른 JsonTransform 만들기
+```java
+team.balam.exof.module.listener.handler.transform.AbstractJsonTransform
+```
+이 클래스를 확장하면 Object 로 변환하는 JsonTransform 을 만들 수 있다.
+```java
+public class TestValue {
+    private String servicePath;
+    private String a;
+    private int b;
+
+    public String getServicePath() {
+        return servicePath;
+    }
+
+    public void setServicePath(String servicePath) {
+        this.servicePath = servicePath;
+    }
+
+    public String getA() {
+        return a;
+    }
+
+    public void setA(String a) {
+        this.a = a;
+    }
+
+    public int getB() {
+        return b;
+    }
+
+    public void setB(int b) {
+        this.b = b;
+    }
+}
+// 위에 생성한 클래스로 변환해 주는 transform 을 만든다.
+public class JsonTransformTest extends AbstractJsonTransform<TestValue> {
+    public JsonTransformTest() {
+        super(TestValue.class);
+    }
+}
+```
