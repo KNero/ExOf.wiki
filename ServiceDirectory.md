@@ -32,6 +32,11 @@ ServiceDirectory로 지정된 class의 멤버 변수에 @Variable을 선언한�
 class TestService {
 	@Variable(serviceName="execute")
 	private String a; // a1로 초기화 된다.
+	
+	@Variable(serviceName="execute")
+	private List<String> list;
 }
 ```
 primitive type에 해당하는 int, long, float, double, byte, short는 해당 type으로 변환되어 저장되며 그 외는 String type의 값이 초기화 된다.
+   
+   List<String> 의 경우 Type 을 List로 선언해 주어야 한다.
