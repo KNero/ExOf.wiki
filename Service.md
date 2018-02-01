@@ -64,6 +64,6 @@ String servicePath = "/test/scheduler/testScheduler";
 ServiceObject serviceObject = new ServiceObject(servicePath);
 serviceObject.setRequext(request);
 
-Service service = ServiceProvider.lookup(servicePath);
+ServiceWrapper service = ServiceProvider.lookup(servicePath);
 service.call(serviceObject);
 ```
