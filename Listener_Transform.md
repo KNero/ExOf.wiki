@@ -47,7 +47,8 @@ ChannelHandler에서 String의 객체를 넘겨줘야 하며 넘어온 json form
 </port>
 ```
 또한 다른 Transform에서 SimpleJsonTransform을 객체로 생성하여 변환용도로 사용할 수 있으며 이 경우 ```convert(String _msg)```를 사용하여 Map을 변환할 수 있다. 이때도 동일하게 servicePathKey로 servicePath를 찾아 ServiceObject를 생성하게 된다.
-**```setServicePathKey(String servicePathKey)```를 사용하여 json 에서 service path 의 key 를 변경할 수 있다.**
+
+   **```setServicePathKey(String servicePathKey)```를 사용하여 json 에서 service path 의 key 를 변경할 수 있다.**
 ### 다른 JsonTransform 만들기
 ```java
 team.balam.exof.module.listener.handler.transform.AbstractJsonTransform
@@ -83,6 +84,7 @@ public class TestValue {
         this.b = b;
     }
 }
+
 // 위에 생성한 클래스로 변환해 주는 transform 을 만든다.
 public class JsonTransformTest extends AbstractJsonTransform<TestValue> {
     public JsonTransformTest() {
