@@ -1,9 +1,9 @@
-Service는 외부(소켓, 스케쥴러 및 Class)에서 호출할 수 있는 하나의 Method이며 Service로 사용될 Method는 @Service로 지정되어 있어야하고 해당 class는 @ServiceDirectory로 지정되어 있어야 한다.
+Service는 외부(소켓, 스케쥴러 및 Class)에서 호출할 수 있는 하나의 Method이며 Service로 사용될 Method는 @Service로 지정되어야 한다. 그리고 Service 를 소유한 class는 @ServiceDirectory로 지정되어 있어야 한다.
 
    하나의 Method는 하나의 서비스 이며 ExOf는 서비스를 호출할 수 있는 쉬운 방법을 path(/a/b/c, Directory Path + "/" + Service Name)를 통해서 제공한다.
 
-   이러한 Service는 스케쥴러와 소켓을 통해서 호출할 수 있으며 소켓을 통해서 호출할 경우 받은 데이터를 Wrapping한
-[ServiceObject](https://github.com/KNero/ExOf/wiki/ServiceObject)에 의해서 호출이 되고 각 서비스는 호출 전 호출 후 실행되는 필터(Inbound, Outbound)를
+   이러한 Service는 스케쥴러와 소켓 등 외부에서 호출할 경우 받은 데이터를 Wrapping한
+[ServiceObject](https://github.com/KNero/ExOf/wiki/ServiceObject)를 사용하여 호출할 수 있고 각 서비스는 호출 전 호출 후 실행되는 필터(Inbound, Outbound)를
 설정할 수 있다.
 
    service.xml에 Service를 등록할 때 재활용을 위해서 외부 변수를 설정할 수 있도록 [serviceVariable](https://github.com/KNero/ExOf/wiki/ServiceObject#servicevariable)를 지정할 수 있으며
