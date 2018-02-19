@@ -23,7 +23,6 @@
 - [SessionHandler](Listener_SessionHandler)
 - [ChannelHandler](Listener_ChannelHandler)
 - [MessageTransform](Listener_Transform)
-- [Embedded WAS](Embedded_WAS)
 
 ---
 
@@ -38,3 +37,4 @@
 #### etc
 - [Using network client](Using_network_client)
 - [Hot deployment service](Hot_Deployment)
+- [Embedded WAS](Embedded_WAS)
