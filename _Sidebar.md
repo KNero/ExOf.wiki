@@ -9,7 +9,6 @@
 - [포트 설정하기](포트_설정하기)
 - [Install](Install)
 - [Service 만들기](Service_만들기)
-- [Scheduler로 Service 호출](Scheduler로_Service_호출)
 - [Service 자동 등록](Service_자동_등록)
 - [framework.yaml](framework.yaml)
 - [사용자 Container 추가](사용자_Container_추가)
@@ -31,6 +30,7 @@
 - [ServiceDirectory](ServiceDirectory)
 - [ServiceObject](ServiceObject)
 - [Inbound/Outbound](Service_Inbound_Outbound)
+- [Scheduler로 Service 호출](Scheduler로_Service_호출)
 
 ---
 
