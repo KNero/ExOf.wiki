@@ -39,7 +39,6 @@ get : 응답을 가져온다. 네크워크 예외, read timeout 이 발생하면
 다수의 remote address 를 등록할 경우 round robin 방식과 같이 요청을 적절히 분산해준다. 
 그리고 장애가 발생한 remote server 는 요청에서 제외되며 장애가 복구될 때 까지 정상 remote server 만을 요청한다.
 
-    ClientPool 을 생성한다.
 ```java
 final ClientPool clientPool = new ClientPool.Builder()
 	.addTarget("localhost", 2000) // 호출 대상 서버 추가
