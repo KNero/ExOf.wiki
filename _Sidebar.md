@@ -32,9 +32,9 @@
 - [ServiceDirectory](ServiceDirectory)
 - [ServiceObject](ServiceObject)
 - [Inbound/Outbound](Service_Inbound_Outbound)
-- [Hot Deployment](Hot_Deployment)
 
 ---
 
 #### etc
 - [Using network client](Using_network_client)
+- [Hot deployment service](Hot_Deployment)
