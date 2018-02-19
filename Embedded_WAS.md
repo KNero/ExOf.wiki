@@ -18,8 +18,7 @@ ExOf는 jetty를 내장하고 있으며 사용하기 위해서는 아래와 같�
 ```
 https는 sslContextClass를 설정해 줘야 한다. sslContextClass는 ```team.balam.exof.module.was.SslContextFactoryBuilder```를 구현해서 사용하면 된다.
 ```java
-public interface SslContextFactoryBuilder
-{
+public interface SslContextFactoryBuilder {
 	SslContextFactory build(PortInfo _portInfo) throws Exception;
 }
 ```
@@ -27,11 +26,9 @@ build를 통해서 jetty의 SslContextFactory를 리턴해야 하며 전달받�
 
    **현재 ```team.balam.exof.module.was.SimpleSslContextFactory``` 가 구현돼 있으며 jks(Java Keystore) 파일을 사용하여 https 를 사용할 수 있게 해준다. 아래와 같이 구현돼 있다.**
 ```java
-public class SimpleSslContextFactory implements SslContextFactoryBuilder
-{
+public class SimpleSslContextFactory implements SslContextFactoryBuilder {
 	@Override
-	public SslContextFactory build(PortInfo _portInfo) throws Exception
-	{
+	public SslContextFactory build(PortInfo _portInfo) throws Exception {
 		SslContextFactory factory = new SslContextFactory();
 		factory.setKeyStorePath(_portInfo.getAttribute("keystorePath"));
 		factory.setKeyStorePassword(_portInfo.getAttribute("keystorePassword"));
