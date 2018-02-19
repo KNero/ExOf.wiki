@@ -55,3 +55,16 @@ team.balam.exof.client.Client client = clientPool.get();
 ```
 얻은 client 를 사용하는 방법은 DefaultClient 와 같다. (connect를 사용하지 않는다.)
 ### HealthChecker 사용하기
+어느 정도의 TCP 연결 에러는 감지할 수 있지만 서버 상태를 가장 정확히 확인할 수 있는 방법은 주기적으로 Health 를 확인하는 것이다. 
+이를 위해서 Netty 의 HealthChecker 를 wrapping 한 ClientHealthChecker 를 제공한다.
+```java
+package team.balam.exof.client;
+
+public interface ClientHealthChecker {
+	boolean check(Client _client);
+}
+```
+ClientPool.Builder 를 통해서 설정할 수 있다.
+```java
+new ClientPool.Builder().setClientHealthChecker(clientHealthChecker)
+```
