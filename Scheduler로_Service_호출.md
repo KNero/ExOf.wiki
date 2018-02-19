@@ -10,7 +10,7 @@ service.xml에 serviceDirectory 설정을 추가한 뒤 scheduler 설정을 추�
 ```
 ```
 - id : 각 스케쥴러의 id로 중복이 되면 안된다. 사용하지 않을 경우 각 스케쥴러의 id는 자동으로 부여된다.
-- servicePath : 실행 시킬 Service Path(ServiceDirectory + "/" + ServiceName)
+- servicePath : 실행 시킬 Service Path(ServiceDirectory path + "/" + ServiceName)
 - cron : 스케쥴러의 실행 시간([Quartz](https://quartz-scheduler.org) 참고)
 - duplicateExecution(yes/no) : 이전 스케쥴러가 종료되지 않았다면 다음 스케쥴러를 중복해서 실행할 지 여부
 - use(yes/no) : 사용 여부. framework.xml에 autoReload가 활성화 돼 있다면 runtime중에 실행 여부를 설정할 수 있다.
