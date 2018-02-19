@@ -1,7 +1,7 @@
 Transform은 ChannelHandler에 의해서 받은 데이터를 ServiceObject로 변환하는 역할을 한다.  
 ServiceObject는 서비스를 호출하기 위한 객체로 Service를 호출하는 모든 데이터는 ServiceObject로 Wrapping 되어야 한다.  
 
-   ServiceObject 생성 시 전달되는 servicePath를 통해 요청 데이터가 호출해야 할 Service를 지정할 수 있으며 수신 받은 데이터는 setRequest를 통해서 serviceObject에 저장한다.
+   ServiceObject 생성 시 전달되는 servicePath(service directory path + "/" + service name)를 통해 요청 데이터가 호출해야 할 Service를 지정할 수 있으며 수신 받은 데이터는 setRequest를 통해서 serviceObject에 저장한다.
 ```java
 ServiceObject serviceObject = new ServiceObject("servicePath");
 serviceObject.setRequest(receiveData);
