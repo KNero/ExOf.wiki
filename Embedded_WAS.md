@@ -2,7 +2,8 @@ ExOf는 jetty를 내장하고 있으며 사용하기 위해서는 아래와 같�
 **listener.xml**
 ```xml
 <port jetty="yes" http="8080" maxIdleTime="30000" requestHeaderSize="8192"
-	descriptor="./webapp/WEB-INF/web.xml" resourceBase="./webapp" contextPath="/"/>
+	descriptor="./webapp/WEB-INF/web.xml" 
+	resourceBase="./webapp" contextPath="/"/>
 ```
 - descriptor : web.xml위치
 - resourceBase : web application 폴더 위치
@@ -11,11 +12,6 @@ ExOf는 jetty를 내장하고 있으며 사용하기 위해서는 아래와 같�
 
 ### HTTPS
 **listener.xml**
-```xml
-<port jetty="yes" http="8080" https="8090" maxIdleTime="30000" requestHeaderSize="8192"
-	sslContextClass="a.b.c.D" 
-	descriptor="./webapp/WEB-INF/web.xml" resourceBase="./webapp" contextPath="/"/>
-```
 https는 sslContextClass를 설정해 줘야 한다. sslContextClass는 ```team.balam.exof.module.was.SslContextFactoryBuilder```를 구현해서 사용하면 된다.
 ```java
 public interface SslContextFactoryBuilder {
@@ -43,5 +39,6 @@ public class SimpleSslContextFactory implements SslContextFactoryBuilder {
 	keystorePath="./env/keystore.jks"
 	keystorePassword="test123"
 	sslContextClass="team.balam.exof.module.was.SimpleSslContextFactory" 
-	descriptor="./webapp/WEB-INF/web.xml" resourceBase="./webapp" contextPath="/"/>
+	descriptor="./webapp/WEB-INF/web.xml" 
+	resourceBase="./webapp" contextPath="/"/>
 ```
