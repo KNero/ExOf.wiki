@@ -69,4 +69,5 @@ ClientPool.Builder 를 통해서 설정할 수 있다.
 new ClientPool.Builder().setClientHealthChecker(clientHealthChecker)
 ```
 HealthChecker 는 장애가 발생할 경우 주기적으로 상태를 확인하기 위해서 사용된다.
-장애로 등록되는 경우는 read timeout 이 발생하거나 netty 가 감지할 수 있는 network 장애가 발생했을 경우이다.
+
+    **장애로 등록되는 경우는 read timeout 이 발생하거나 netty 가 감지할 수 있는 network 장애가 발생했을 경우이다.**
