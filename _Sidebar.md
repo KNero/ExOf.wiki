@@ -7,8 +7,8 @@
 ##### Getting Started
 - [개발 준비하기](개발_준비하기)
 - [포트 설정하기](포트_설정하기)
-- [Install](Install)
 - [Service 만들기](Service_만들기)
+- [Install](Install)
 
 ---
 
