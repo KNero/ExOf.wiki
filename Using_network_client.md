@@ -17,7 +17,9 @@ team.balam.exof.client.Client client = new DefaultClient(new HttpClientCodec());
 client.setConnectTimeout(3000);
 client.connect("localhost", 2001);
 ```
-동기로 응답을 받기 위해서는 아래처럼 요청한다.
+생성자 파라미터로 전달하는 codec 은 ```team.balam.exof.module.listener.handler.ChannelHandlerMaker```을 확장하여 만든다.
+   
+   동기로 응답을 받기 위해서는 아래처럼 요청한다.
 ```java
 FullHttpResponse response = sender.sendAndWait(request);
 ```
@@ -39,6 +41,7 @@ get : 응답을 가져온다. 네크워크 예외, read timeout 이 발생하면
 다수의 remote address 를 등록할 경우 round robin 방식과 같이 요청을 적절히 분산해준다. 
 그리고 장애가 발생한 remote server 는 요청에서 제외되며 장애가 복구될 때 까지 정상 remote server 만을 요청한다.
 
+   Pool 을 생성한다.
 ```java
 final ClientPool clientPool = new ClientPool.Builder()
 	.addTarget("localhost", 2000) // 호출 대상 서버 추가
@@ -49,7 +52,9 @@ final ClientPool clientPool = new ClientPool.Builder()
 	.setChannelHandlerMaker(new HttpClientCodec()) // netty handler 를 생성하기 위한 방법
 	.build();
 ```
-client 를 가져온다.
+setChannelHandlerMaker 은 ```team.balam.exof.module.listener.handler.ChannelHandlerMaker```을 확장하여 만든다.
+   
+   client 를 가져온다.
 ```java
 team.balam.exof.client.Client client = clientPool.get();
 ```
@@ -70,4 +75,4 @@ new ClientPool.Builder().setClientHealthChecker(clientHealthChecker)
 ```
 HealthChecker 는 장애가 발생할 경우 주기적으로 상태를 확인하기 위해서 사용된다.
 
-    **장애로 등록되는 경우는 read timeout 이 발생하거나 netty 가 감지할 수 있는 network 장애가 발생했을 경우이다.**
+   **장애로 등록되는 경우는 read timeout 이 발생하거나 netty 가 감지할 수 있는 network 장애가 발생했을 경우이다.**
