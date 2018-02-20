@@ -1,3 +1,4 @@
+모든 포트관련 설정을 관리한다.
 ```xml
 <port number="2000" maxLength="2000" description="for maven build">
 	<sessionHandler class="team.balam.exof.test.SessionEventHandlerImpl"/>
