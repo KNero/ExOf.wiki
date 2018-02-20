@@ -16,5 +16,5 @@ public class HttpService {
 }
 ```
 - @Service 에 name 을 지정하지 않을 경우 메소드 이름이 서비스 이름으로 등록된다.
-- (Inbound)[https://github.com/KNero/ExOf/wiki/Service_Inbound_Outbound] 는 각 서비스를 호출하기전 pre filter 이다. (HttpGet : get 외의 요청은 501 응답을 보낸다. / QueryStringToMap : query string 을 map 으로 변환해 준다.
+- (Inbound)[https://github.com/KNero/ExOf/wiki/Service_Inbound_Outbound] 는 각 서비스를 호출하기전 pre filter 이다. (HttpGet : get 외의 요청은 501 응답을 보낸다. / QueryStringToMap : query string 을 map 으로 변환해 준다.)
 - _request의 value 는 ```String``` OR ```List<String>``` 이다.
