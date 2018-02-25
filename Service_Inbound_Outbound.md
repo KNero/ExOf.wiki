@@ -26,5 +26,5 @@ public class ServiceTest {
 ### 활용
 Inbound은 각 Service를 호출할 때 사용할 parameter를 가공하는 용도 및 로그 등의 용도로 활용할 수 있다. Outbound는 외부 호출 및 응답을 위한 추가 작업 등의 용도로 활용할 수 있다. 
 ### 주의
-각 Service는 다른 객체의 Inbound, Outbound를 소유하게 된다. 또한 Outbound는 Service 실행 후 처음으로 실행되는 `Outbound<I, O>`의 **I**는 Service Method의 리턴 타입이 사용되어야 하며 다음 부터 연결되는 `Outbound<I, O>`의 **I**는 그전 `Outbound<I, O>`의 return 타입인 **O**입니다. 
+각 Service는 다른 객체의 Inbound, Outbound를 소유하게 된다. 또한 Outbound는 Service 실행 후 처음으로 실행되는 `Outbound<I, O>`의 **I**는 Service Method의 리턴 타입이 사용되어야 하며 다음 부터 연결되는 `Outbound<I, O>`의 **I**는 그전 `Outbound<I, O>`의 return 타입인 **O**이다. 
 `<A, B> -> <B, C> -> <C, D>`
