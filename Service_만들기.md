@@ -6,11 +6,8 @@ Service로 사용 할 Method는 **@Service(balam.exof.service.annotation.service
 @ServiceDirectory
 public class ServiceTest {
 	@Service(name="testScheduler")
-	public String execute(String _a, String _b, String _c) throws Exception {
-		Logger logger = LoggerFactory.getLogger(this.getClass());
-		logger.info("Scheduler execute : {} / {} / {}", _a, _b, _c);
-		
-		return "Success";
+	public void execute() throws Exception {
+		...
 	}
 }
 ```
