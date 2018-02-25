@@ -13,8 +13,8 @@ public interface Outbound<I, O> {
 @ServiceDirectory
 public class ServiceTest {
 	@Service(name="testScheduler")
-	@Inbound(classObject=TestInboun2.class)
-	@Outbound(classObject=TestOutbound2.class)
+	@Inbound({TestInboun1.class, TestInboun2.class})
+	@Outbound({TestOutbound1.class, TestOutbound2.class})
 	public String execute(String _a, String _b, String _c) throws Exception {
 		Logger logger = LoggerFactory.getLogger(this.getClass());
 		logger.info("Scheduler execute : {} / {} / {}", _a, _b, _c);
@@ -23,6 +23,7 @@ public class ServiceTest {
 	}
 }
 ```
+**Inbound, Outbound 는 모두 배열의 순서대로 실행된다.**
 ### 활용
 Inbound은 각 Service를 호출할 때 사용할 parameter를 가공하는 용도 및 로그 등의 용도로 활용할 수 있다. Outbound는 외부 호출 및 응답을 위한 추가 작업 등의 용도로 활용할 수 있다. 
 ### 주의
