@@ -15,7 +15,7 @@ package balam.exof.test;
 
 @ServiceDirectory
 public class SchedulerTest {
-	@Service(name="testScheduler")
+	@Service("testScheduler")
 	public String execute() throws Exception {
 		...
 		return "Success";
