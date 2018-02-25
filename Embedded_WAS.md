@@ -42,7 +42,7 @@ public class SimpleSslContextFactory implements SslContextFactoryBuilder {
 	descriptor="./webapp/WEB-INF/web.xml" 
 	resourceBase="./webapp" contextPath="/"/>
 ```
-### web.xml 에서 ExOf 서비스 사용하기
+### Jetty 에서 ExOf 서비스 사용하기
 ```xml
     <servlet>
         <servlet-name>exof-servlet</servlet-name>
