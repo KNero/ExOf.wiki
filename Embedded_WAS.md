@@ -42,3 +42,15 @@ public class SimpleSslContextFactory implements SslContextFactoryBuilder {
 	descriptor="./webapp/WEB-INF/web.xml" 
 	resourceBase="./webapp" contextPath="/"/>
 ```
+### web.xml 에서 ExOf 서비스 사용하기
+```xml
+    <servlet>
+        <servlet-name>exof-servlet</servlet-name>
+        <servlet-class>team.balam.exof.module.was.WebServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>exof-servlet</servlet-name>
+        <url-pattern>/api/*</url-pattern>
+    </servlet-mapping>
+```
