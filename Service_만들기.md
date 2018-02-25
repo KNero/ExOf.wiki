@@ -5,7 +5,7 @@ Service로 사용 할 Method는 **@Service(balam.exof.service.annotation.service
 ```java
 @ServiceDirectory
 public class ServiceTest {
-	@Service(name="testScheduler")
+	@Service("testScheduler")
 	public void execute() throws Exception {
 		...
 	}
