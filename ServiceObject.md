@@ -1,5 +1,5 @@
 ServiceObject는 Service를 호출하기 위한 중요한 수단으로 원하는 Service(특정 Method)를 찾고 Service에 해당하는 Parameter를 지정할 수 있다.
-messageTransform 에서 반환되는 ServiceObject는 Service Path를 반드시 입력해야 한다.
+**messageTransform 에서 반환되는 ServiceObject는 Service Path를 반드시 입력해야 한다.**
 
 ```java
 ServiceObject serviceObject = new ServiceObject(String _path);
