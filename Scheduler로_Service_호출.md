@@ -17,3 +17,5 @@ service.xml에 serviceDirectory 설정을 추가한 뒤 scheduler 설정을 추�
 - initExecution(yes/no) : 초기에 한 번 실행할 지 여부.
 ```
 servicePath 의 ServiceName 는 ServiceDirectory 로 지정된 class의 안의 Service 이름이며 @Service 의 name을 사용하였을 경우 설정된 name을 사용하며 설정되지 않았을 경우 method 의 이름을 사용한다.
+
+   [**서비스 자동등록 기능을 통해서 스케쥴러로 등록할 수 있다.**](https://github.com/KNero/ExOf/wiki/Service_자동_등록)
