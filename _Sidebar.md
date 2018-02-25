@@ -23,13 +23,12 @@
 
 #### Service
 - [Service](Service)
-- [Service 만들기](Service_만들기)
 - [ServiceDirectory](ServiceDirectory)
 - [ServiceObject](ServiceObject)
 - [Inbound/Outbound](Service_Inbound_Outbound)
 - [Scheduler로 Service 호출](Scheduler로_Service_호출)
 - [Service 자동 등록](Service_자동_등록)
-
+- [Service 만들기](Service_만들기)
 ---
 
 #### etc
