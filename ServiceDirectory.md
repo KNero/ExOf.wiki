@@ -8,7 +8,8 @@ ServiceDirectory는 서비스에 해당하는 method를 갖고 있는 class로 �
 	</serviceVariable>
 </serviceDirectory>
 ```
-ServiceDirectory에는 Framework의 시작과 끝에 호출할 method를 지정할 수 있다.
+ServiceDirectory에는 Framework의 시작과 끝에 호출할 method를 지정할 수 있으며 Startup, Shutdown 은 하나만 등록할 수 있다.
+(여러개 설정할 경우 그 중 하나만 등록된다.)
 ```java
 @ServiceDirectory
 class TestService {
