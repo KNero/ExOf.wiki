@@ -38,10 +38,9 @@ public class SchedulerTest {
 ### Service 호출
 Service는 사용자도 호출할 수 있으며 service path를 통해서 호출할 수 있다.
 ```java
-String servicePath = "/test/scheduler/testScheduler";
-ServiceObject serviceObject = new ServiceObject(servicePath);
+ServiceObject serviceObject = new ServiceObject();
 serviceObject.setRequext(request);
 
-ServiceWrapper service = ServiceProvider.lookup(servicePath);
+ServiceWrapper service = ServiceProvider.lookup("/test/scheduler/testScheduler");
 service.call(serviceObject);
 ```
