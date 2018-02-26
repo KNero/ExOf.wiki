@@ -5,7 +5,7 @@
 ```
 * 기존과 동일하게 Service 의 class 는 @ServiceDirectory 로 마킹이 되어 있어야 하며 **추가로 path가 설정되어 있어야 한다.**
 ```java
-@ServiceDirectory(path = "/test") 
+@ServiceDirectory("/test") 
 public class Test { 
 ...
 ```
