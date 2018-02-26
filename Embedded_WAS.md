@@ -1,7 +1,7 @@
 ExOf는 jetty를 내장하고 있으며 사용하기 위해서는 아래와 같이 설정을 추가해 준다.
 **listener.xml**
 ```xml
-<port jetty="yes" http="8080" maxIdleTime="30000" requestHeaderSize="8192"
+<port type="jetty" http="8080" maxIdleTime="30000" requestHeaderSize="8192"
 	descriptor="./webapp/WEB-INF/web.xml" 
 	resourceBase="./webapp" contextPath="/"/>
 ```
@@ -35,7 +35,7 @@ public class SimpleSslContextFactory implements SslContextFactoryBuilder {
 ```
 아래와 같이 listener.xml 에 설정을 추가하여 사용할 수 있다.
 ```xml
-<port jetty="yes" http="8080" https="8090" maxIdleTime="30000" requestHeaderSize="8192"
+<port type="jetty" http="8080" https="8090" maxIdleTime="30000" requestHeaderSize="8192"
 	keystorePath="./env/keystore.jks"
 	keystorePassword="test123"
 	sslContextClass="team.balam.exof.module.was.SimpleSslContextFactory" 
