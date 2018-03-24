@@ -1,11 +1,9 @@
 ServiceDirectory는 서비스에 해당하는 method를 갖고 있는 class로 하나의 path에 매핑된다. @ServiceDirectory로 지정된 class를service.xml에 등록하면 @Service로 지정된 메소드가 자동으로 서비스에 등록된다.
 ```xml
 <serviceDirectory class="team.balam.exof.test.TestService" path="/test">
-	<serviceVariable serviceName="execute">
-		<variable name="a" value="a1"/>
-		<variable name="b" value="b2"/>
-		<variable name="c" value="c3"/>
-	</serviceVariable>
+	<variable name="a" value="a1"/>
+	<variable name="b" value="b2"/>
+	<variable name="c" value="c3"/>
 </serviceDirectory>
 ```
 ServiceDirectory에는 Framework의 시작과 끝에 호출할 method를 지정할 수 있으며 Startup, Shutdown 은 하나만 등록할 수 있다.
