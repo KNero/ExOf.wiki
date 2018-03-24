@@ -16,3 +16,12 @@ public void execute() {
 ...
 ```
 service.xml 에 serviceDirectory, scheduler 설정을 사용하지 않아도 자동으로 Service 로 등록된다.
+### @Variable 사용하기
+```xml
+<serviceDirectory path="/test/scheduler">
+	<variable name="a" value="a1"/>
+	<variable name="b" value="2"/>
+	<variable name="c" value="3.1"/>
+</serviceDirectory>
+```
+serviceDirectory 의 class 를 사용하지 않으면 자동 등록된 서비스에 variable 을 지정할 수 있다.
