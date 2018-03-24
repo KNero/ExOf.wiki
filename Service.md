@@ -19,10 +19,10 @@ public class SchedulerTest {
 	private String a;
 
 	@Variable
-	private String b;
+	private int b;
 
 	@Variable
-	private String c;
+	private float c;
 
 	@Service("testScheduler")
 	public String execute() throws Exception {
@@ -35,8 +35,8 @@ public class SchedulerTest {
 ```xml
 <serviceDirectory class="balam.exof.test.SchedulerTest" path="/test/scheduler">
 	<variable name="a" value="a1"/>
-	<variable name="b" value="b2"/>
-	<variable name="c" value="c3"/>
+	<variable name="b" value="2"/>
+	<variable name="c" value="3.1"/>
 </serviceDirectory>
 ```
 등록된 서비스 경로는 `/test/scheduler/testScheduler` 이다.
