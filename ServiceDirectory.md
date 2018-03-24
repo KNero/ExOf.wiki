@@ -30,10 +30,10 @@ ServiceDirectory로 지정된 class의 멤버 변수에 @Variable을 선언한�
 ```java
 @ServiceDirectory
 class TestService {
-	@Variable("execute")
+	@Variable
 	private String a; // a1로 초기화 된다.
 	
-	@Variable("execute")
+	@Variable
 	private List<String> list;
 }
 ```
@@ -41,14 +41,13 @@ primitive type에 해당하는 int, long, float, double, byte, short는 해당 t
    
    List 의 경우 Type 을 ```List<String>``` 로 선언해 주어야 하며 ServiceDirectory 안에 Service 가 하나일 경우 serviceName 을 생략할 수 있다.
 
-   만약 ServiceDirectory 에 Service 가 하나만 존재한다면 service name 을 생략할 수 있다.
+### @Service
+ServiceDirectory로 지정된 class의 멤버 변수에 @Service 를 선언하면 로딩된 서비스를 바인딩할 수 있다.
 ```java
 @ServiceDirectory
 class TestService {
-	@Variable
-	private String a;
-	
-	@Variable
-	private List<String> list;
+	@Service("/test/get")
+	private ServiceWrapper testService;
 }
 ```
+타입은 ServiceWrapper 로 선언해 줘야 한다.
