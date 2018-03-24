@@ -25,11 +25,9 @@ public class SchedulerTest {
 @Service의 name은 지정하지 않을 경우 Method의 기본 이름인 ```execute```이 사용된다.
 ```xml
 <serviceDirectory class="balam.exof.test.SchedulerTest" path="/test/scheduler">
-	<serviceVariable serviceName="testScheduler">
-		<variable name="a" value="a1"/>
-		<variable name="b" value="b2"/>
-		<variable name="c" value="c3"/>
-	</serviceVariable>
+	<variable name="a" value="a1"/>
+	<variable name="b" value="b2"/>
+	<variable name="c" value="c3"/>
 </serviceDirectory>
 ```
 등록된 서비스 경로는 `/test/scheduler/testScheduler` 이다.
