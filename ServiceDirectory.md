@@ -23,7 +23,9 @@ class TestService {
 }
 ```
 내부에서만 호출 가능하도록 하고 싶을 경우 internal 속성을 사용한다.
-```@ServiceDirectory(internal = true)```
+```java
+@ServiceDirectory(internal = true)
+```
 이 설정이 추가 되면 외부 호출(소켓을 통해서)에서는 사용할 수 없다.
 ### @Variable
 ServiceDirectory로 지정된 class의 멤버 변수에 @Variable을 선언한다면 service.xml에 등록된 serviceVariable의 값들로 초기화 할 수 있다.
