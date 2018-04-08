@@ -24,6 +24,9 @@ public class SchedulerTest {
 	@Variable
 	private float c;
 
+	@Service("/test/service")
+	private ServiceWrapper testService;
+
 	@Service("testScheduler")
 	public String execute() throws Exception {
 		...
@@ -43,11 +46,9 @@ public class SchedulerTest {
 
 [**서비스는 xml 을 사용하지 않고 자동등록할 수도 있다.**](https://github.com/KNero/ExOf/wiki/Service_%EC%9E%90%EB%8F%99_%EB%93%B1%EB%A1%9D)
 ### Service 호출
-Service는 사용자도 호출할 수 있으며 service path를 통해서 호출할 수 있다.
+변수로 선언된 서비스를 호출할 경우에는 paramter 를 바로 사용할 수 있다.
 ```java
-ServiceObject serviceObject = new ServiceObject();
-serviceObject.setRequext(request);
-
-ServiceWrapper service = ServiceProvider.lookup("/test/scheduler/testScheduler");
-service.call(serviceObject);
+String a = "a";
+int b = 2;
+this.testService.call(a, b);
 ```
