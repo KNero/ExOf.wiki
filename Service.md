@@ -29,6 +29,8 @@ public class SchedulerTest {
 
 	@Service("testScheduler")
 	public String execute() throws Exception {
+		this.testService.call(this.a, this.b);
+
 		...
 		return "Success";
 	}
