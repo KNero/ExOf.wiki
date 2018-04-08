@@ -50,9 +50,21 @@ public class SchedulerTest {
 ### Service 호출
 변수로 선언된 서비스를 호출할 경우에는 paramter 를 바로 사용할 수 있다.
 ```java
-String a = "a";
-int b = 2;
-this.testService.call(a, b);
+@ServiceDirectory
+public class SchedulerTest {
+	@Service("/test/service")
+	private ServiceWrapper testService;
+
+	@Service("testScheduler")
+	public String execute() throws Exception {
+		String a = "a";
+		int b = 2;
+		this.testService.call(a, b);
+
+		...
+		return "Success";
+	}
+}
 ```
 또한 service path 를 사용하여 호출할 수도 있다.
 ```java
