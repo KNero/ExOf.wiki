@@ -54,3 +54,8 @@ String a = "a";
 int b = 2;
 this.testService.call(a, b);
 ```
+또한 service path 를 사용하여 호출할 수도 있다.
+```java
+ServiceWrapper serviceWrapper = ServiceProvider.lookup(servicePath);
+serviceWrapper.call(a, b);
+```
