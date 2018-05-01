@@ -27,6 +27,9 @@ public class SchedulerTest {
 	@Service("/test/service")
 	private ServiceWrapper testService;
 
+	@ServiceDirectory("/internal")
+	private InternalService internalService;
+
 	@Service("testScheduler")
 	public String execute() throws Exception {
 		this.testService.call(this.a, this.b);
@@ -36,7 +39,7 @@ public class SchedulerTest {
 	}
 }
 ```
-@Service의 name은 지정하지 않을 경우 Method의 기본 이름인 ```execute```이 사용된다.
+`@Service의 name은 지정하지 않을 경우 ServiceDirectory 의 path 로 호출할 수 있다.`
 ```xml
 <serviceDirectory class="balam.exof.test.SchedulerTest" path="/test/scheduler">
 	<variable name="a" value="a1"/>
