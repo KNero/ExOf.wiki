@@ -78,7 +78,8 @@ serviceWrapper.call(a, b);
 ```java
 public class TestException extends Exception {
 }
-
+```
+```java
 @Service("throwException")
 public void throwException() throws TestException {
 	throw new TestException();
