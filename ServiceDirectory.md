@@ -53,3 +53,26 @@ class TestService {
 }
 ```
 타입은 ServiceWrapper 로 선언해 줘야 한다.
+### @ServiceDirectory
+멤버 변수로 @ServiceDirectory 를 사용한다면 해당 path에 등록된 ServiceDirectory 의 객체를 바인딩할 수 있다.
+```java
+@ServiceDirectory(path = "/internal", internal = true)
+public class InternalService {
+	@Service //name을 선언하지 않으면 "/internal" 에 등록된다.
+	public String test2() {
+		return "test_test2";
+	}
+}
+```
+```java
+@ServiceDirectory("/autoScan")
+public class ScanTestService {
+	@ServiceDirectory("/internal")
+	private InternalService internalService;
+
+	@Service("call-internal-service")
+	public void callInternalService() {
+		this.internalService.test2();
+	}
+}
+```
