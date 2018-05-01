@@ -74,3 +74,21 @@ public class SchedulerTest {
 ServiceWrapper serviceWrapper = ServiceProvider.lookup(servicePath);
 serviceWrapper.call(a, b);
 ```
+만약 서비스로 등록된 메소드에서 자신이 정의한 예외가 발생한다면 call 메소드에서도 전달 받을 수 있다.
+```java
+public class TestException extends Exception {
+}
+
+@Service("throwException")
+public void throwException() throws TestException {
+	throw new TestException();
+}
+```
+```java
+ServiceWrapper serviceWrapper = ServiceProvider.lookup("/test/throwException");
+try {
+	serviceWrapper.call(a, b);
+} catch (TestException e) {
+	// 내가 정의한 예외 catch 가능
+}
+```
