@@ -16,7 +16,7 @@ public class HttpService {
 
 
     @Service("post")
-    @Inbound({HttpPost, JsonToMap.class})
+    @Inbound({HttpPost.class, JsonToMap.class})
     public void receivePost(Map<String, Object> _request) {
         ...
     }
