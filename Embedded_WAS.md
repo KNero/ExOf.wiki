@@ -54,3 +54,6 @@ public class SimpleSslContextFactory implements SslContextFactoryBuilder {
         <url-pattern>/api/*</url-pattern>
     </servlet-mapping>
 ```
+
+***listener 에 포트를 다르게 2개를 설정하면 독립된 환경의 Embedded WAS 를 사용할 수 있다.**
+실제로 별도의 포트로 모바일, 데스트탑 was 를 올리고 nginx 로 분배를 해서 사용했다.
