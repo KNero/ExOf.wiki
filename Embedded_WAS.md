@@ -42,18 +42,22 @@ public class SimpleSslContextFactory implements SslContextFactoryBuilder {
 	descriptor="./webapp/WEB-INF/web.xml" 
 	resourceBase="./webapp" contextPath="/"/>
 ```
+**listener 에 포트를 다르게 2개를 설정하면 독립된 환경의 Embedded WAS 를 사용할 수 있다.**
+실제로 별도의 포트로 모바일, 데스트탑 was 를 올리고 nginx 로 분배를 해서 사용했다.
+
 ### Jetty 에서 ExOf 서비스 사용하기
 ```xml
-    <servlet>
-        <servlet-name>exof-servlet</servlet-name>
-        <servlet-class>team.balam.exof.module.was.WebServlet</servlet-class>
-    </servlet>
-
-    <servlet-mapping>
-        <servlet-name>exof-servlet</servlet-name>
-        <url-pattern>/api/*</url-pattern>
-    </servlet-mapping>
+<filter>
+    <filter-name>exofRequestFilter</filter-name>
+    <filter-class>team.balam.exof.module.was.ExofRequestFilter</filter-class>
+    <init-param>
+        <param-name>servicePathExtractor</param-name>
+        <param-value>team.balam.exof.module.was.SimpleRequestLogger</param-value>
+    </init-param>
+</filter>
+<filter-mapping>
+    <filter-name>exofRequestFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+</filter-mapping>
 ```
-
-***listener 에 포트를 다르게 2개를 설정하면 독립된 환경의 Embedded WAS 를 사용할 수 있다.**
-실제로 별도의 포트로 모바일, 데스트탑 was 를 올리고 nginx 로 분배를 해서 사용했다.
+서비스로 등록된 url를 제외한 요청은 모두 jetty 로 넘어간다. 만약 servicePathExtractor 로 `public interface ServicePathExtractor`를 구형하여 SimpleRequestFilter 대신 등록해 준다.
