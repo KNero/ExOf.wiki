@@ -8,15 +8,13 @@ public class HttpService {
 ```java
 @ServiceDirectory("/test")
 public class HttpService {
-    @Service("get")
-    @Inbound({HttpGet.class, QueryStringToMap.class})
+    @RestService(method = HttpMethod.GET, name = "get")
     public void receiveGet(Map<String, Object> _request) {
         ...
     }
 
 
-    @Service("post")
-    @Inbound({HttpPost.class, JsonToMap.class})
+    @RestService(method = HttpMethod.POST, name = "post")
     public void receivePost(Map<String, Object> _request) {
         ...
     }
