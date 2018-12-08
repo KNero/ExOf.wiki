@@ -60,4 +60,4 @@ public class SimpleSslContextFactory implements SslContextFactoryBuilder {
     <url-pattern>/*</url-pattern>
 </filter-mapping>
 ```
-서비스로 등록된 url를 제외한 요청은 모두 jetty 로 넘어간다. 만약 servicePathExtractor 로 `public interface ServicePathExtractor`를 구형하여 SimpleRequestFilter 대신 등록해 준다.
+서비스로 등록된 url를 제외한 요청은 모두 jetty 로 넘어간다. 만약 servicePathExtractor 로 `public interface ServicePathExtractor`를 구현하여 SimpleRequestFilter 대신 등록해 준다.
