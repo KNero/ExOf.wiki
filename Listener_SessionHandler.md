@@ -18,5 +18,9 @@ SessionHandler는 Session에 대한 event를 처리하는 handler로 세 가지 
 <port number="2000" timeout="1000">
 ```
 ```java
-int timeout = _info.getAttributeToInt("timeout ", 10);
+public class Test implements SessionEventHandler {
+    public void init(PortInfo portInfo) {
+        int timeout = portInfo.getAttributeToInt("timeout ", 10);
+    }
+}
 ```
