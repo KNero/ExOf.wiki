@@ -20,6 +20,19 @@ port list
 
 ![](https://github.com/KNero/ExOf/blob/master/images/console/port%20list.png)
 
-### Scheduler on/off
+(dynamic setting 은 key, value 구조로 간단한 변수를 저장하는 기능.)
+
+### set Info
+service variable 변경 및 스케쥴러 관련 작업을 수행할 수 있고 dynamic setting 값을 변경할 수 있다.
+```
+(1)service variable
+(2)scheduler on/off
+(3)scheduler cron expression
+(4)add dynamic setting
+(5)update dynamic setting value, description
+(6)remove dynamic setting
+(9)quit
+```
+
 
 ### Update service variable
