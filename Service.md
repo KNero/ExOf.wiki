@@ -1,4 +1,4 @@
-Service는 외부(소켓, 스케쥴러 및 Class)에서 호출할 수 있는 하나의 Method이며 Service로 사용될 Method는 @Service로 지정되어야 한다. 그리고 Service 를 소유한 class는 @ServiceDirectory로 지정되어 있어야 한다.
+Service는 외부(소켓, 스케쥴러 및 Class)에서 호출할 수 있는 하나의 Method이며 Service로 사용될 Method는 @Service or @RestService 로 지정되어야 한다. 그리고 Service 를 소유한 class는 @ServiceDirectory로 지정되어야 한다.
 
    하나의 Method는 하나의 서비스 이며 ExOf는 서비스를 호출할 수 있는 쉬운 방법을 path(/a/b/c, Directory Path + "/" + Service Name)를 통해서 제공한다.
 
@@ -24,10 +24,10 @@ public class SchedulerTest {
 	@Variable
 	private float c;
 
-	@Service("/test/service")
+	@Service("/test/service") // 특정 서비스를 variable 로 주입 받아서 호출 할 수 있다. (inbound, outbound 가 호출 된다.)
 	private ServiceWrapper testService;
 
-	@ServiceDirectory("/internal")
+	@ServiceDirectory("/internal") // 서비스 호출이 아닌 메소드 호출을 위해서 ServiceDirectory 를 주입받을 수 있다.
 	private InternalService internalService;
 
 	@Service("testScheduler")
@@ -71,7 +71,7 @@ public class SchedulerTest {
 ```
 또한 service path 를 사용하여 호출할 수도 있다.
 ```java
-ServiceWrapper serviceWrapper = ServiceProvider.lookup(servicePath);
+ServiceWrapper serviceWrapper = ServiceProvider.lookup("/a/b/c");
 serviceWrapper.call(a, b);
 ```
 만약 서비스로 등록된 메소드에서 자신이 정의한 예외가 발생한다면 call 메소드에서도 전달 받을 수 있다.
