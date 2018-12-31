@@ -6,8 +6,9 @@ ServiceDirectory는 서비스에 해당하는 method를 갖고 있는 class로 �
 	<variable name="c" value="c3"/>
 </serviceDirectory>
 ```
-ServiceDirectory에는 Framework의 시작과 끝에 호출할 method를 지정할 수 있으며 Startup, Shutdown 은 하나만 등록할 수 있다.
-(여러개 설정할 경우 그 중 하나만 등록된다.)
+   
+   ServiceDirectory에는 Framework의 시작과 종료에 호출할 method를 지정할 수 있으며 @Startup, @Shutdown 을 상요하여 등록한다.
+(여러 개 설정할 경우 그 중 하나만 등록된다.)
 ```java
 @ServiceDirectory
 class TestService {
@@ -22,11 +23,12 @@ class TestService {
 	}
 }
 ```
-내부에서만 호출 가능하도록 하고 싶을 경우 internal 속성을 사용한다.
+외부 호출을 막고 내부(소켓을 제외한 호출)에서만 호출 가능하도록 하고 싶을 경우 internal 속성을 사용한다.
 ```java
 @ServiceDirectory(internal = true)
 ```
-이 설정이 추가 되면 외부 호출(소켓을 통해서)에서는 사용할 수 없다.
+이 설정이 추가 되면 소켓을 통해서 사용할 수 없다.
+
 ### @Variable
 ServiceDirectory로 지정된 class의 멤버 변수에 @Variable을 선언한다면 service.xml에 등록된 serviceVariable의 값들로 초기화 할 수 있다.
 ```java
@@ -53,6 +55,7 @@ class TestService {
 }
 ```
 타입은 ServiceWrapper 로 선언해 줘야 한다.
+
 ### @ServiceDirectory
 멤버 변수로 @ServiceDirectory 를 사용한다면 해당 path에 등록된 ServiceDirectory 의 객체를 바인딩할 수 있다.
 ```java
