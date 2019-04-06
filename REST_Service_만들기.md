@@ -20,7 +20,7 @@ public class HttpService {
     }
 }
 ```
-- 예제와 같이 service path 의 variable1 과 url 의 query string 인 a (? 뒤로 붙는) 그리소 body 의 json 형태의 데이터를 object 로 변환할 수 있다.
+- 예제와 같이 service path 의 variable1 과 url 의 query string 인 a (? 뒤로 붙는) 그리소 body 의 json 형태의 데이터를 object 로 변환할 수 있다. (bodyToObject 설정이 있을 경우에만 json이 object 로 변환되며 content-type 이 application/json 이어야 한다.)
 
 - @Service 에 name 을 지정하지 않을 경우 메소드 이름이 서비스 이름으로 등록된다.
 
