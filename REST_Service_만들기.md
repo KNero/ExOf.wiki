@@ -25,3 +25,5 @@ public class HttpService {
 - @Service 에 name 을 지정하지 않을 경우 메소드 이름이 서비스 이름으로 등록된다.
 
 - query string 의 value 는 ```String``` OR ```List<String>``` 이다.
+
+- http accept header 의 값이 application/json 일 경우 return 값을 json string 으로 변환해 준다.
