@@ -77,7 +77,12 @@ DbSessionFactory.getInstance().getDefaultSqlSessionFactory()
 ```
 그리고 위에서 작성한 datasource 설정 중 `<environments default="master">` 의 `default` 에 설정된 datasource 는 `getDefaultSqlSession` 를 통해서 `org.apache.ibatis.session.SqlSession` 을 가져올 수 있다.
 ```java
-DbSessionFactory.getInstance().getDefaultSqlSession() // auto commit false
+DbSessionFactory.getInstance().getDefaultSqlSession()
 ```
 
-### default 가 아닌 datasource 는 추가 개발예정
+다른 datasource 는 (예 <environment id="slave">) 아래와 같은 방법으로 가져올 수 있다.
+
+```java
+DbSessionFactory.getInstance().getSqlSession("slave");
+DbSessionFactory.getInstance().getSqlSession("slave", false);
+```
